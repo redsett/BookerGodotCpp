@@ -475,6 +475,13 @@ public:
 	StringName storyboard_id_post;
 	StringName get_storyboard_id_post() const { return storyboard_id_post; }
 
+	// Story events played before and after the node's board: "event_id" or "event_id/Chapter Title".
+	StringName story_event_pre;
+	StringName get_story_event_pre() const { return story_event_pre; }
+
+	StringName story_event_post;
+	StringName get_story_event_post() const { return story_event_post; }
+
 	Dictionary enable_nodes_on_complete; // StringName (Game Map Node ID) : bool (enabled or not)
 	Dictionary get_enable_nodes_on_complete() const { return enable_nodes_on_complete; }
 };

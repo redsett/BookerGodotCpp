@@ -329,6 +329,8 @@ void BG_GameMapNodeDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_battle_board_id"), &BG_GameMapNodeDetails::get_battle_board_id);
 	ClassDB::bind_method(D_METHOD("get_storyboard_id_pre"), &BG_GameMapNodeDetails::get_storyboard_id_pre);
 	ClassDB::bind_method(D_METHOD("get_storyboard_id_post"), &BG_GameMapNodeDetails::get_storyboard_id_post);
+	ClassDB::bind_method(D_METHOD("get_story_event_pre"), &BG_GameMapNodeDetails::get_story_event_pre);
+	ClassDB::bind_method(D_METHOD("get_story_event_post"), &BG_GameMapNodeDetails::get_story_event_post);
 	ClassDB::bind_method(D_METHOD("get_enable_nodes_on_complete"), &BG_GameMapNodeDetails::get_enable_nodes_on_complete);
 }
 

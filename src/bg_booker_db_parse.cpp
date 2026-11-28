@@ -349,6 +349,8 @@ void BG_Booker_DB::parse_game_map_nodes(const Dictionary &data, HashMap<String, 
 		new_game_map_node_class->battle_board_id = StringName(dber_get(entry, "battle_board_id"));
 		new_game_map_node_class->storyboard_id_pre = StringName(dber_get(entry, "storyboard_id_pre"));
 		new_game_map_node_class->storyboard_id_post = StringName(dber_get(entry, "storyboard_id_post"));
+		new_game_map_node_class->story_event_pre = StringName(dber_get(entry, "story_event_pre"));
+		new_game_map_node_class->story_event_post = StringName(dber_get(entry, "story_event_post"));
 
 		// Enable Nodes On Complete
 		const Array enable_nodes_on_complete_array = dber_get(entry, "enable_nodes_on_complete");
