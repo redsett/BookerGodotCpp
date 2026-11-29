@@ -41,7 +41,6 @@ void BG_Booker_DB::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_character_details"), &BG_Booker_DB::get_character_details);
 	ClassDB::bind_method(D_METHOD("get_character_details_by_id", "id"), &BG_Booker_DB::get_character_details_by_id);
 	ClassDB::bind_method(D_METHOD("get_base_stats"), &BG_Booker_DB::get_base_stats);
-	ClassDB::bind_method(D_METHOD("import_and_get_storyboard_details_by_id", "id"), &BG_Booker_DB::import_and_get_storyboard_details_by_id);
 	ClassDB::bind_method(D_METHOD("import_and_get_tutorial_cards_details_by_id", "id"), &BG_Booker_DB::import_and_get_tutorial_cards_details_by_id);
 	ClassDB::bind_method(D_METHOD("get_objectives"), &BG_Booker_DB::get_objectives);
 	ClassDB::bind_method(D_METHOD("get_battle_boards_details"), &BG_Booker_DB::get_battle_boards_details);
@@ -110,74 +109,6 @@ BG_CharacterDetails *BG_Booker_DB::get_character_details_by_id(const StringName 
 		if (cd->get_id() == id)
 			return cd;
 	}
-	return nullptr;
-}
-
-Ref<BG_StoryboardDetails> BG_Booker_DB::import_and_get_storyboard_details_by_id(const StringName &id)
-{
-	const Dictionary &data = dber_data;
-
-	Ref<BG_StoryboardDetails> result = memnew(BG_StoryboardDetails);
-
-	// Storyboards
-	const Array lines = get_sheet_by_name("Storyboards", data);
-	for (int i = 0; i < lines.size(); ++i) {
-		const Dictionary entry = lines[i];
-
-		const StringName sb_id = StringName(dber_get(entry, "id"));
-		if (sb_id != id) continue;
-
-		result->id = sb_id;
-		result->localization_sheet = StringName(dber_get(entry, "localization_sheet"));
-
-		// Data
-		const Array data_array = dber_get(entry, "data");
-		for (int x = 0; x < data_array.size(); ++x) {
-			const Dictionary data_entry = data_array[x];
-
-			Ref<BG_StoryboardDataDetails> sb_dets = memnew(BG_StoryboardDataDetails);
-			sb_dets->character_key = StringName(dber_get(data_entry, "character_key"));
-			sb_dets->character_emotion = static_cast<BG_PortraitDetails::PortraitType>(int(dber_get(data_entry, "character_emotion")));
-			sb_dets->text_key = StringName(UtilityFunctions::str(int(dber_get(data_entry, "text_key"))));
-			
-			sb_dets->code = StringName(dber_get(data_entry, "code"));
-			sb_dets->texture_path = ensure_clean_path(dber_get(data_entry, "texture_path"));
-
-			// Audio IDs
-			const Array audio_ids_array = dber_get(data_entry, "audio_ids");
-			for (int x = 0; x < audio_ids_array.size(); ++x) {
-				const Dictionary audio_ids_entry = audio_ids_array[x];
-
-				sb_dets->audio_ids.append( StringName(dber_get(audio_ids_entry, "audio_id")) );
-			}		
-
-			result->data.append(sb_dets);
-		}
-
-		// Character Text Locations
-		const Array character_text_locations_array = dber_get(entry, "character_text_locations");
-		for (int x = 0; x < character_text_locations_array.size(); ++x) {
-			const Dictionary character_text_locations_entry = character_text_locations_array[x];
-
-			Ref<BG_StoryboardCharacterTextLocationDetails> sb_dets = memnew(BG_StoryboardCharacterTextLocationDetails);
-			sb_dets->character_key = StringName(dber_get(character_text_locations_entry, "character_key"));
-
-			// Text Locations
-			const Array txt_locs_array = dber_get(character_text_locations_entry, "txt_locations");
-			for (int x = 0; x < txt_locs_array.size(); ++x) {
-				const Dictionary txt_locs_entry = txt_locs_array[x];
-
-				const Variant txt_location = dber_get(txt_locs_entry, "txt_location");
-				sb_dets->txt_locations.append(Vector2(float(Array(txt_location)[0]), float(Array(txt_location)[1])));
-			}
-
-			result->character_text_locations.append(sb_dets);
-		}
-		break;
-	}
-
-	if (!result->get_id().is_empty())
-		return result;
 	return nullptr;
 }
 

@@ -2,7 +2,7 @@
 
 // Booker_DB and every data class it parses from booker_dber_data.json. The data classes are split by area:
 // bg_booker_types_content.hpp (stats, rarities, animations, items, drops), bg_booker_types_world.hpp
-// (storyboards, battle boards, maps, objectives, marketplace, audio, acts, cities) and bg_booker_types_units.hpp
+// (battle boards, maps, objectives, marketplace, audio, acts, cities) and bg_booker_types_units.hpp
 // (band members, bands, castes, jobs, monsters). Their methods are in the matching .cpp files.
 
 #include "bg_booker_types_fwd.hpp"
@@ -171,7 +171,7 @@ protected:
 	static void _bind_methods();
 
 	const String booker_dber_data_file_name = "booker_dber_data.json";
-	// The parsed DBer data, kept after loading for the loaders that read it later (storyboards, presets, ...).
+	// The parsed DBer data, kept after loading for the loaders that read it later (tutorial cards, presets, ...).
 	Dictionary dber_data;
 
 public:
@@ -221,8 +221,6 @@ public:
 	TypedArray<BG_CharacterDetails> character_details;
 	TypedArray<BG_CharacterDetails> get_character_details() const { return character_details; }
 	BG_CharacterDetails *get_character_details_by_id(const StringName &id) const;
-
-	Ref<BG_StoryboardDetails> import_and_get_storyboard_details_by_id(const StringName &id);
 
 	Ref<BG_TutorialCardsDetails> import_and_get_tutorial_cards_details_by_id(const StringName &id);
 

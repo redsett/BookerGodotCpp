@@ -18,9 +18,6 @@ using namespace godot;
 
 class BG_PortraitDetails;
 class BG_CharacterDetails;
-class BG_StoryboardCharacterTextLocationDetails;
-class BG_StoryboardDataDetails;
-class BG_StoryboardDetails;
 class BG_TutorialCardDetails;
 class BG_TutorialCardsDetails;
 class BG_IconDetails;

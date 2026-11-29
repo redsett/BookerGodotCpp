@@ -19,7 +19,7 @@ using namespace godot;
 
 void BG_Booker_DB::try_parse_bder_data(const String &file_path)
 {
-	// Kept for the loaders that read sheets later (storyboards, presets, ...), so the file is only parsed once.
+	// Kept for the loaders that read sheets later (tutorial cards, presets, ...), so the file is only parsed once.
 	dber_data = BG_JsonUtils::ParseJsonFile(file_path);
 	const Dictionary &data = dber_data;
 
@@ -347,8 +347,6 @@ void BG_Booker_DB::parse_game_map_nodes(const Dictionary &data, HashMap<String, 
 		new_game_map_node_class->type = int(dber_get(entry, "type"));
 		new_game_map_node_class->script_path = ensure_clean_path(dber_get(entry, "script_path"));
 		new_game_map_node_class->battle_board_id = StringName(dber_get(entry, "battle_board_id"));
-		new_game_map_node_class->storyboard_id_pre = StringName(dber_get(entry, "storyboard_id_pre"));
-		new_game_map_node_class->storyboard_id_post = StringName(dber_get(entry, "storyboard_id_post"));
 		new_game_map_node_class->story_event_pre = StringName(dber_get(entry, "story_event_pre"));
 		new_game_map_node_class->story_event_post = StringName(dber_get(entry, "story_event_post"));
 

@@ -47,9 +47,6 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_abstract_class<BG_BattleBoard3DBuilder>();
 		ClassDB::register_class<BG_PortraitDetails>();
 		ClassDB::register_class<BG_CharacterDetails>();
-		ClassDB::register_class<BG_StoryboardCharacterTextLocationDetails>();
-		ClassDB::register_class<BG_StoryboardDataDetails>();
-		ClassDB::register_class<BG_StoryboardDetails>();
 		ClassDB::register_class<BG_TutorialCardDetails>();
 		ClassDB::register_class<BG_TutorialCardsDetails>();
 		ClassDB::register_class<BG_IconDetails>();

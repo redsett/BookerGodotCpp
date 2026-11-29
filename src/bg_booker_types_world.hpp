@@ -1,6 +1,6 @@
 #pragma once
 
-// Data classes for the world: characters, storyboards, tutorials, icons, puzzles, battle boards, game maps, objectives, resources, mail, marketplace, audio, acts, booker skills, cities.
+// Data classes for the world: characters, tutorials, icons, puzzles, battle boards, game maps, objectives, resources, mail, marketplace, audio, acts, booker skills, cities.
 // Part of bg_booker_data_base.hpp: include that one, not this.
 
 #include "bg_booker_types_fwd.hpp"
@@ -57,84 +57,6 @@ public:
 	TypedArray<BG_PortraitDetails> get_portraits() const { return portraits; }
 
 	StringName get_portrait_icon_by_type(BG_PortraitDetails::PortraitType portrait_type) const;
-};
-
-
-////
-//// BG_StoryboardCharacterDefaultTextLocationDetails
-////
-class BG_StoryboardCharacterTextLocationDetails : public Resource
-{
-	GDCLASS(BG_StoryboardCharacterTextLocationDetails, Resource);
-
-protected:
-	static void _bind_methods();
-
-public:
-	StringName character_key;
-	StringName get_character_key() const { return character_key; }
-
-	TypedArray<Vector2> txt_locations;
-	TypedArray<Vector2> get_txt_locations() const { return txt_locations; }
-};
-
-
-////
-//// BG_StoryboardDataDetails
-////
-class BG_StoryboardDataDetails : public Resource
-{
-	GDCLASS(BG_StoryboardDataDetails, Resource);
-
-protected:
-	static void _bind_methods();
-
-public:
-	StringName character_key;
-	StringName get_character_key() const { return character_key; }
-	
-	BG_PortraitDetails::PortraitType character_emotion = BG_PortraitDetails::PortraitType::DEFAULT;
-	BG_PortraitDetails::PortraitType get_character_emotion() const { return character_emotion; }
-
-	StringName text_key;
-	StringName get_text_key() const { return text_key; }
-	
-	StringName code;
-	StringName get_code() const { return code; }
-
-	StringName texture_path;
-	StringName get_texture_path() const { return texture_path; }
-	
-	TypedArray<StringName> audio_ids;
-	TypedArray<StringName> get_audio_ids() const { return audio_ids; }
-};
-
-
-////
-//// BG_StoryboardDetails
-////
-class BG_StoryboardDetails : public Resource
-{
-	GDCLASS(BG_StoryboardDetails, Resource);
-
-protected:
-	static void _bind_methods();
-
-public:
-	// ~BG_StoryboardDetails();
-
-	StringName id;
-	StringName get_id() const { return id; }
-
-	StringName localization_sheet;
-	StringName get_localization_sheet() const { return localization_sheet; }
-	
-	TypedArray<BG_StoryboardDataDetails> data;
-	TypedArray<BG_StoryboardDataDetails> get_data() const { return data; }
-	
-	TypedArray<BG_StoryboardCharacterTextLocationDetails> character_text_locations;
-	TypedArray<BG_StoryboardCharacterTextLocationDetails> get_character_text_locations() const { return character_text_locations; }
-	TypedArray<Vector2> get_character_text_locations_by_key(const StringName &key) const;
 };
 
 
@@ -469,12 +391,6 @@ public:
 	StringName battle_board_id;
 	StringName get_battle_board_id() const { return battle_board_id; }
 	
-	StringName storyboard_id_pre;
-	StringName get_storyboard_id_pre() const { return storyboard_id_pre; }
-	
-	StringName storyboard_id_post;
-	StringName get_storyboard_id_post() const { return storyboard_id_post; }
-
 	// Story events played before and after the node's board: "event_id" or "event_id/Chapter Title".
 	StringName story_event_pre;
 	StringName get_story_event_pre() const { return story_event_pre; }

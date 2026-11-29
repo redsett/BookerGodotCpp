@@ -1,4 +1,4 @@
-// Data classes for the world: characters, storyboards, tutorials, icons, puzzles, battle boards, game maps,
+// Data classes for the world: characters, tutorials, icons, puzzles, battle boards, game maps,
 // objectives, resources, mail, marketplace, audio, acts, booker skills, cities, globals.
 #include "bg_booker_data_base.hpp"
 #include "bg_dber_read.hpp"
@@ -67,64 +67,6 @@ StringName BG_CharacterDetails::get_portrait_icon_by_type(BG_PortraitDetails::Po
 	}
 	return StringName("");
 }
-
-////
-//// BG_StoryboardCharacterDefaultTextLocationDetails
-////
-void BG_StoryboardCharacterTextLocationDetails::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_character_key"), &BG_StoryboardCharacterTextLocationDetails::get_character_key);
-	ClassDB::bind_method(D_METHOD("get_txt_locations"), &BG_StoryboardCharacterTextLocationDetails::get_txt_locations);
-}
-
-////
-//// BG_StoryboardDataDetails
-////
-void BG_StoryboardDataDetails::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_character_key"), &BG_StoryboardDataDetails::get_character_key);
-	ClassDB::bind_method(D_METHOD("get_character_emotion"), &BG_StoryboardDataDetails::get_character_emotion);
-	ClassDB::bind_method(D_METHOD("get_text_key"), &BG_StoryboardDataDetails::get_text_key);
-	ClassDB::bind_method(D_METHOD("get_code"), &BG_StoryboardDataDetails::get_code);
-	ClassDB::bind_method(D_METHOD("get_texture_path"), &BG_StoryboardDataDetails::get_texture_path);
-	ClassDB::bind_method(D_METHOD("get_audio_ids"), &BG_StoryboardDataDetails::get_audio_ids);
-}
-
-////
-//// BG_StoryboardDetails
-////
-void BG_StoryboardDetails::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_id"), &BG_StoryboardDetails::get_id);
-	ClassDB::bind_method(D_METHOD("get_localization_sheet"), &BG_StoryboardDetails::get_localization_sheet);
-	ClassDB::bind_method(D_METHOD("get_data"), &BG_StoryboardDetails::get_data);
-	ClassDB::bind_method(D_METHOD("get_character_text_locations"), &BG_StoryboardDetails::get_character_text_locations);
-	ClassDB::bind_method(D_METHOD("get_character_text_locations_by_key", "key"), &BG_StoryboardDetails::get_character_text_locations_by_key);
-}
-
-TypedArray<Vector2> BG_StoryboardDetails::get_character_text_locations_by_key(const StringName &key) const
-{
-	for (int i = 0; i < character_text_locations.size(); ++i) {
-		Ref<BG_StoryboardCharacterTextLocationDetails> cdtl = cast_to<BG_StoryboardCharacterTextLocationDetails>(character_text_locations[i]);
-		if (cdtl->get_character_key() == key)
-			return cdtl->get_txt_locations();
-	}
-	return {};
-}
-
-// BG_StoryboardDetails::~BG_StoryboardDetails()
-// {
-// 	for (int i = 0; i < data.size(); ++i) {
-// 		BG_StoryboardDataDetails *d = cast_to<BG_StoryboardDataDetails>(data[i]);
-// 		if (BG_Booker_DB::bg_is_instance_valid(d))
-// 			memdelete(d);
-// 	}
-// 	for (int i = 0; i < character_default_text_locations.size(); ++i) {
-// 		BG_StoryboardCharacterDefaultTextLocationDetails *d = cast_to<BG_StoryboardCharacterDefaultTextLocationDetails>(character_default_text_locations[i]);
-// 		if (BG_Booker_DB::bg_is_instance_valid(d))
-// 			memdelete(d);
-// 	}
-// }
 
 ////
 //// BG_TutorialCardDetails
@@ -327,8 +269,6 @@ void BG_GameMapNodeDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_type"), &BG_GameMapNodeDetails::get_type);
 	ClassDB::bind_method(D_METHOD("get_script_path"), &BG_GameMapNodeDetails::get_script_path);
 	ClassDB::bind_method(D_METHOD("get_battle_board_id"), &BG_GameMapNodeDetails::get_battle_board_id);
-	ClassDB::bind_method(D_METHOD("get_storyboard_id_pre"), &BG_GameMapNodeDetails::get_storyboard_id_pre);
-	ClassDB::bind_method(D_METHOD("get_storyboard_id_post"), &BG_GameMapNodeDetails::get_storyboard_id_post);
 	ClassDB::bind_method(D_METHOD("get_story_event_pre"), &BG_GameMapNodeDetails::get_story_event_pre);
 	ClassDB::bind_method(D_METHOD("get_story_event_post"), &BG_GameMapNodeDetails::get_story_event_post);
 	ClassDB::bind_method(D_METHOD("get_enable_nodes_on_complete"), &BG_GameMapNodeDetails::get_enable_nodes_on_complete);
