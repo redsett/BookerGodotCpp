@@ -14,6 +14,7 @@
 #include "bg_animated_atlas_texture_rect.hpp"
 #include "bg_skeleton_retarget.hpp"
 #include "bg_merge_skinned_meshes.hpp"
+#include "bg_gesture_import.hpp"
 #include "bg_skinned_bounds.hpp"
 #include "bg_battle_board_3d_builder.hpp"
 // #include "bg_animation_mirror.hpp"
@@ -31,6 +32,9 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_internal_class<BG_MergeSkinnedMeshesImport>();
 		ClassDB::register_internal_class<BG_MergeSkinnedMeshesEditorPlugin>();
 		EditorPlugins::add_by_type<BG_MergeSkinnedMeshesEditorPlugin>();
+		ClassDB::register_internal_class<BG_GestureImport>();
+		ClassDB::register_internal_class<BG_GestureImportEditorPlugin>();
+		EditorPlugins::add_by_type<BG_GestureImportEditorPlugin>();
 	}
 	if (p_level == MODULE_INITIALIZATION_LEVEL_SCENE)
 	{
