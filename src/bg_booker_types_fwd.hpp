@@ -56,7 +56,6 @@ class BG_ItemSlotType;
 class BG_Item;
 class BG_ItemDetails;
 class BG_ItemDropPool;
-class BG_JobDistributionForAct;
 class BG_JobMonsterDetails;
 class BG_EventResourceDetails;
 class BG_JobDetails;

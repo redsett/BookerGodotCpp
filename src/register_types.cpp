@@ -98,7 +98,6 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_class<BG_BandInfo>();
 		ClassDB::register_class<BG_RewardItem>();
 		ClassDB::register_class<BG_ItemDropPool>();
-		ClassDB::register_class<BG_JobDistributionForAct>();
 		ClassDB::register_class<BG_EventResourceDetails>();
 		ClassDB::register_class<BG_JobMonsterDetails>();
 		ClassDB::register_class<BG_JobDetails>();

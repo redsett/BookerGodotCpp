@@ -306,10 +306,6 @@ public:
     bool get_is_newly_added_objective() const { return is_newly_added_objective; }
     void set_is_newly_added_objective(bool v) { is_newly_added_objective = v; }
 
-    int week_of_last_active_objective = 0;
-    int get_week_of_last_active_objective() const { return week_of_last_active_objective; }
-    void set_week_of_last_active_objective(int v) { week_of_last_active_objective = v; }
-
     // Forces
     bool force_pass_through_by_ally = false;
     bool get_force_pass_through_by_ally() const { return force_pass_through_by_ally; }

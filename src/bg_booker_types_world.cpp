@@ -310,7 +310,6 @@ void BG_ObjectiveDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_localization_key"), &BG_ObjectiveDetails::get_localization_key);
 	ClassDB::bind_method(D_METHOD("get_is_main_objective"), &BG_ObjectiveDetails::get_is_main_objective);
 	ClassDB::bind_method(D_METHOD("get_is_scripted"), &BG_ObjectiveDetails::get_is_scripted);
-	ClassDB::bind_method(D_METHOD("get_objective_repeatable_type"), &BG_ObjectiveDetails::get_objective_repeatable_type);
 	ClassDB::bind_method(D_METHOD("get_is_auto_complete"), &BG_ObjectiveDetails::get_is_auto_complete);
 	ClassDB::bind_method(D_METHOD("get_is_turn_in"), &BG_ObjectiveDetails::get_is_turn_in);
 	ClassDB::bind_method(D_METHOD("get_is_event"), &BG_ObjectiveDetails::get_is_event);
@@ -325,9 +324,6 @@ void BG_ObjectiveDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_equipment_drop_count"), &BG_ObjectiveDetails::get_equipment_drop_count);
 	ClassDB::bind_method(D_METHOD("get_misc_attributes"), &BG_ObjectiveDetails::get_misc_attributes);
 
-	BIND_ENUM_CONSTANT(UNIQUE);
-	BIND_ENUM_CONSTANT(REPEATABLE_UNIQUE);
-	BIND_ENUM_CONSTANT(REPEATABLE);
 	BIND_ENUM_CONSTANT(CAMPAIGN);
 	BIND_ENUM_CONSTANT(BATTLE);
 }
@@ -463,8 +459,6 @@ BG_AudioData::~BG_AudioData()
 void BG_ActStats::_bind_methods()
 {
 	ClassDB::bind_method(D_METHOD("get_total_week_count"), &BG_ActStats::get_total_week_count);
-	ClassDB::bind_method(D_METHOD("get_total_job_count"), &BG_ActStats::get_total_job_count);
-	ClassDB::bind_method(D_METHOD("get_job_handout_curve_path"), &BG_ActStats::get_job_handout_curve_path);
 }
 
 ////

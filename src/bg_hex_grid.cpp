@@ -185,8 +185,6 @@ void BG_HexGameSaveData::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_objective_unique_id_reference"), &BG_HexGameSaveData::set_objective_unique_id_reference);
 	ClassDB::bind_method(D_METHOD("get_is_newly_added_objective"), &BG_HexGameSaveData::get_is_newly_added_objective);
 	ClassDB::bind_method(D_METHOD("set_is_newly_added_objective"), &BG_HexGameSaveData::set_is_newly_added_objective);
-	ClassDB::bind_method(D_METHOD("get_week_of_last_active_objective"), &BG_HexGameSaveData::get_week_of_last_active_objective);
-	ClassDB::bind_method(D_METHOD("set_week_of_last_active_objective"), &BG_HexGameSaveData::set_week_of_last_active_objective);
 	ClassDB::bind_method(D_METHOD("get_force_pass_through_by_ally"), &BG_HexGameSaveData::get_force_pass_through_by_ally);
 	ClassDB::bind_method(D_METHOD("set_force_pass_through_by_ally"), &BG_HexGameSaveData::set_force_pass_through_by_ally);
 	ClassDB::bind_method(D_METHOD("get_force_pass_through_by_enemy"), &BG_HexGameSaveData::get_force_pass_through_by_enemy);
@@ -219,7 +217,6 @@ void BG_HexGameSaveData::_bind_methods()
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "has_played_destroyed_vfx"), "set_has_played_destroyed_vfx", "get_has_played_destroyed_vfx");
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "asset_health_normalized_percent"), "set_asset_health_normalized_percent", "get_asset_health_normalized_percent");
     ADD_PROPERTY(PropertyInfo(Variant::INT, "objective_unique_id_reference"), "set_objective_unique_id_reference", "get_objective_unique_id_reference");
-    ADD_PROPERTY(PropertyInfo(Variant::INT, "week_of_last_active_objective"), "set_week_of_last_active_objective", "get_week_of_last_active_objective");
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "force_pass_through_by_ally"), "set_force_pass_through_by_ally", "get_force_pass_through_by_ally");
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "force_pass_through_by_enemy"), "set_force_pass_through_by_enemy", "get_force_pass_through_by_enemy");
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "force_disable_is_actionable"), "set_force_disable_is_actionable", "get_force_disable_is_actionable");
@@ -301,7 +298,6 @@ BG_HexGameSaveData::~BG_HexGameSaveData()
     // new_data->qr = old_data->qr;
     new_data->unique_id_reference = old_data->unique_id_reference;
     // new_data->use_moved_from_qr = old_data->use_moved_from_qr;
-    new_data->week_of_last_active_objective = old_data->week_of_last_active_objective;
 }
 
 ////

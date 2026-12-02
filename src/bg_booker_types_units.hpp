@@ -7,34 +7,6 @@
 
 
 ////
-//// BG_JobDistributionForAct
-////
-class BG_JobDistributionForAct : public Object
-{
-	GDCLASS(BG_JobDistributionForAct, Object);
-
-protected:
-	static void _bind_methods();
-
-public:
-	int act = 0;
-	int get_act() const { return act; }
-
-	int min_week = 0;
-	int get_min_week() const { return min_week; }
-
-	int max_week = 0;
-	int get_max_week() const { return max_week; }
-	
-	int min_job_spawn_count = 0;
-	int get_min_job_spawn_count() const { return min_job_spawn_count; }
-
-	int max_job_spawn_count = 0;
-	int get_max_job_spawn_count() const { return max_job_spawn_count; }
-};
-
-
-////
 //// BG_JobMonsterDetails
 ////
 class BG_JobMonsterDetails : public Object
@@ -122,9 +94,6 @@ public:
 
 	bool is_boss = false;
 	bool get_is_boss() const { return is_boss; }
-
-	TypedArray<BG_JobDistributionForAct> distribution_per_act;
-	TypedArray<BG_JobDistributionForAct> get_distribution_per_act() const { return distribution_per_act; }
 };
 VARIANT_ENUM_CAST(BG_JobDetails::BattleBoardEventTypes);
 
@@ -426,10 +395,6 @@ public:
 	bool get_resting() const { return resting; }
 	void set_resting(bool value) { resting = value; }
 
-	bool is_on_battle_board = false;
-	bool get_is_on_battle_board() const { return is_on_battle_board; }
-	void set_is_on_battle_board(bool value) { is_on_battle_board = value; }
-
 	int distance_traveled_this_turn = 0;
 	int get_distance_traveled_this_turn() const { return distance_traveled_this_turn; }
 	void set_distance_traveled_this_turn(int value) { distance_traveled_this_turn = value; }
@@ -548,10 +513,6 @@ public:
 	Dictionary formation; // BG_Monster : int(cell index)
 	Dictionary get_formation() const { return formation; }
 	void set_formation(const Dictionary &value) { formation = value; }
-
-	bool is_on_battle_board = false;
-	bool get_is_on_battle_board() const { return is_on_battle_board; }
-	void set_is_on_battle_board(bool value) { is_on_battle_board = value; }
 
 	void try_set_all_monsters_to_stoned(bool stoned);
 

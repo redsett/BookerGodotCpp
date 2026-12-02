@@ -419,13 +419,6 @@ void BG_Booker_DB::parse_misc_globals(const Dictionary &data, HashMap<String, Ty
 			if (globals->combat_rounds_per_combat == 0)
 				globals->combat_rounds_per_combat = int(dber_get(job_globals_entry, "combat_rounds_per_combat"));
 
-			const Array jobs_distribution_per_act_array = dber_get(job_globals_entry, "jobs_distribution_per_act");
-			for (int y = 0; y < jobs_distribution_per_act_array.size(); ++y) {
-				const Dictionary jobs_distribution_per_act_entry = jobs_distribution_per_act_array[y];
-
-				new_act_stats->total_job_count = int(dber_get(jobs_distribution_per_act_entry, "job_count"));
-				new_act_stats->job_handout_curve_path = StringName(dber_get(jobs_distribution_per_act_entry, "curve"));
-			}
 			globals->act_stats.append(new_act_stats);
 		}
 
@@ -625,7 +618,6 @@ void BG_Booker_DB::parse_objectives(const Dictionary &data, HashMap<String, Type
 		}
 		new_objective_class->is_main_objective = bool(dber_get(entry, "is_main_objective"));
 		new_objective_class->is_scripted = bool(dber_get(entry, "is_scripted"));
-		new_objective_class->objective_repeatable_type = static_cast<BG_ObjectiveDetails::ObjectiveRepeatableType>(int(dber_get(entry, "repeatable_type")));
 		new_objective_class->is_auto_complete = bool(dber_get(entry, "is_auto_complete"));
 		new_objective_class->expires_in = int(dber_get(entry, "expires_in"));
 		new_objective_class->is_turn_in = bool(dber_get(entry, "is_turn_in"));
@@ -923,21 +915,6 @@ void BG_Booker_DB::try_parse_data(const String &file_path)
 					new_resources_class->maelstrite_total_amount_by_end_of_weeks = int(resources_entry["maelstrite_total_amount_by_end_of_weeks"]);
 
 					new_job_class->event_resource_details = new_resources_class;
-				}
-
-				const Array distribution_per_act_lines = Array(entry["distribution_per_act"]);
-				for (int y = 0; y < distribution_per_act_lines.size(); y++)
-				{
-					const Dictionary distribution_per_act_entry = distribution_per_act_lines[y];
-
-					BG_JobDistributionForAct *new_job_distribution_for_act_class = memnew(BG_JobDistributionForAct);
-					new_job_distribution_for_act_class->act = int(distribution_per_act_entry["act"]);
-					new_job_distribution_for_act_class->min_week = int(distribution_per_act_entry["min_week"]);
-					new_job_distribution_for_act_class->max_week = int(distribution_per_act_entry["max_week"]);
-					new_job_distribution_for_act_class->min_job_spawn_count = int(distribution_per_act_entry["min_job_spawn_count"]);
-					new_job_distribution_for_act_class->max_job_spawn_count = int(distribution_per_act_entry["max_job_spawn_count"]);
-
-					new_job_class->distribution_per_act.append(new_job_distribution_for_act_class);
 				}
 
 				jobs.append(new_job_class);

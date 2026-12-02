@@ -459,12 +459,6 @@ protected:
 public:
 	~BG_ObjectiveDetails();
 
-	enum ObjectiveRepeatableType : int32_t {
-		UNIQUE,
-		REPEATABLE_UNIQUE,
-		REPEATABLE
-	};
-
 	// Where an objective belongs (DBer's objective_types enum). A battle objective's rewards go to the battle's
 	// spoils; a campaign objective's are given at once.
 	enum ObjectiveType : int32_t {
@@ -483,9 +477,6 @@ public:
 
 	bool is_scripted;
 	bool get_is_scripted() const { return is_scripted; }
-
-	ObjectiveRepeatableType objective_repeatable_type = ObjectiveRepeatableType::UNIQUE;
-	ObjectiveRepeatableType get_objective_repeatable_type() const { return objective_repeatable_type; }
 
 	bool is_auto_complete;
 	bool get_is_auto_complete() const { return is_auto_complete; }
@@ -526,7 +517,6 @@ public:
 	Dictionary misc_attributes;
 	Dictionary get_misc_attributes() const { return misc_attributes; }
 };
-VARIANT_ENUM_CAST(BG_ObjectiveDetails::ObjectiveRepeatableType);
 VARIANT_ENUM_CAST(BG_ObjectiveDetails::ObjectiveType);
 
 
@@ -764,12 +754,6 @@ protected:
 public:
 	int total_week_count = 0;
 	int get_total_week_count() const { return total_week_count; }
-
-	int total_job_count = 0;
-	int get_total_job_count() const { return total_job_count; }
-
-	StringName job_handout_curve_path;
-	StringName get_job_handout_curve_path() const { return job_handout_curve_path; }
 };
 
 

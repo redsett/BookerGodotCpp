@@ -191,8 +191,6 @@ void BG_Band::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_preset_band_id"), &BG_Band::set_preset_band_id);
 	ClassDB::bind_method(D_METHOD("get_resting"), &BG_Band::get_resting);
 	ClassDB::bind_method(D_METHOD("set_resting"), &BG_Band::set_resting);
-	ClassDB::bind_method(D_METHOD("get_is_on_battle_board"), &BG_Band::get_is_on_battle_board);
-	ClassDB::bind_method(D_METHOD("set_is_on_battle_board"), &BG_Band::set_is_on_battle_board);
 	ClassDB::bind_method(D_METHOD("get_distance_traveled_this_turn"), &BG_Band::get_distance_traveled_this_turn);
 	ClassDB::bind_method(D_METHOD("set_distance_traveled_this_turn"), &BG_Band::set_distance_traveled_this_turn);
 	ClassDB::bind_method(D_METHOD("get_has_done_combat_this_turn"), &BG_Band::get_has_done_combat_this_turn);
@@ -219,7 +217,6 @@ void BG_Band::_bind_methods()
 	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "name"), "set_name", "get_name");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "preset_band_id"), "set_preset_band_id", "get_preset_band_id");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "resting"), "set_resting", "get_resting");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_on_battle_board"), "set_is_on_battle_board", "get_is_on_battle_board");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "distance_traveled_this_turn"), "set_distance_traveled_this_turn", "get_distance_traveled_this_turn");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "has_done_combat_this_turn"), "set_has_done_combat_this_turn", "get_has_done_combat_this_turn");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "knocked_out_turns"), "set_knocked_out_turns", "get_knocked_out_turns");
@@ -355,8 +352,6 @@ void BG_Job::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_monsters"), &BG_Job::set_monsters);
 	ClassDB::bind_method(D_METHOD("get_formation"), &BG_Job::get_formation);
 	ClassDB::bind_method(D_METHOD("set_formation"), &BG_Job::set_formation);
-	ClassDB::bind_method(D_METHOD("get_is_on_battle_board"), &BG_Job::get_is_on_battle_board);
-	ClassDB::bind_method(D_METHOD("set_is_on_battle_board"), &BG_Job::set_is_on_battle_board);
 	ClassDB::bind_method(D_METHOD("try_set_all_monsters_to_stoned", "is_stoned"), &BG_Job::try_set_all_monsters_to_stoned);
 	ClassDB::bind_method(D_METHOD("is_job_alive"), &BG_Job::is_job_alive);
 
@@ -366,7 +361,6 @@ void BG_Job::_bind_methods()
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "weeks_remaining_unless_removed"), "set_weeks_remaining_unless_removed", "get_weeks_remaining_unless_removed");
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "monsters"), "set_monsters", "get_monsters");
 	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "formation"), "set_formation", "get_formation");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_on_battle_board"), "set_is_on_battle_board", "get_is_on_battle_board");
 }
 
 void BG_Job::try_set_all_monsters_to_stoned(bool stoned)
@@ -548,18 +542,6 @@ BG_UnitCaste *BG_BandInfo::get_caste_by_id(const StringName &id, bool return_par
 }
 
 ////
-//// BG_JobDistributionForAct
-////
-void BG_JobDistributionForAct::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_act"), &BG_JobDistributionForAct::get_act);
-	ClassDB::bind_method(D_METHOD("get_min_week"), &BG_JobDistributionForAct::get_min_week);
-	ClassDB::bind_method(D_METHOD("get_max_week"), &BG_JobDistributionForAct::get_max_week);
-	ClassDB::bind_method(D_METHOD("get_min_job_spawn_count"), &BG_JobDistributionForAct::get_min_job_spawn_count);
-	ClassDB::bind_method(D_METHOD("get_max_job_spawn_count"), &BG_JobDistributionForAct::get_max_job_spawn_count);
-}
-
-////
 //// BG_EventResourceDetails
 ////
 void BG_EventResourceDetails::_bind_methods()
@@ -601,7 +583,6 @@ void BG_JobDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_can_spawn_in_day_time"), &BG_JobDetails::get_can_spawn_in_day_time);
 	ClassDB::bind_method(D_METHOD("get_is_unique"), &BG_JobDetails::get_is_unique);
 	ClassDB::bind_method(D_METHOD("get_is_boss"), &BG_JobDetails::get_is_boss);
-	ClassDB::bind_method(D_METHOD("get_distribution_per_act"), &BG_JobDetails::get_distribution_per_act);
 
 	BIND_ENUM_CONSTANT(JOB);
 	BIND_ENUM_CONSTANT(RESOURCE);
@@ -617,9 +598,4 @@ BG_JobDetails::~BG_JobDetails()
 	}
 	if (BG_Booker_DB::bg_is_instance_valid(event_resource_details))
 		memdelete(event_resource_details);
-	for (int i = 0; i < distribution_per_act.size(); ++i) {
-		BG_JobDistributionForAct *d = cast_to<BG_JobDistributionForAct>(distribution_per_act[i]);
-		if (BG_Booker_DB::bg_is_instance_valid(d))
-			memdelete(d);
-	}
 }
