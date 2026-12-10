@@ -13,6 +13,14 @@ env = SConscript("godot-cpp/SConstruct")
 env.Append(CPPPATH=["src/"])
 sources = Glob("src/*.cpp")
 
+# The board graph generator (bg_board_graph_gen.cpp) runs its inner loops tens of thousands of times per board, so it
+# is built optimized even in dev builds (which otherwise turn optimization off).
+_fast_name = "bg_board_graph_gen.cpp"
+_fast_env = env.Clone()
+_fast_env["CCFLAGS"] = [f for f in _fast_env["CCFLAGS"] if f not in ("/Od", "-O0", "-Og")]
+_fast_env.Append(CCFLAGS=["/O2"] if _fast_env.get("is_msvc", False) else ["-O2"])
+sources = [s for s in sources if s.name != _fast_name] + _fast_env.SharedObject("src/" + _fast_name)
+
 # Find the game's gdextension file in whichever sibling folder holds it (the game folder's name varies by machine).
 extension_path = find_extension_path()
 
