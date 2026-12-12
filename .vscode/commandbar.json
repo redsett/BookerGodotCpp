@@ -40,15 +40,6 @@
 			"priority": -17
 		},
 		{
-			"text": "🥮 CDB",
-			"color": "yellow",
-			"commandType":"palette",
-			"command": "workbench.action.tasks.runTask|CDB",
-			"alignment": "right",
-			"skipTerminateQuickPick": false,
-			"priority": -16
-		},
-		{
 			"text": "⬡ DBer Editor",
 			"color": "black",
 			"commandType":"palette",

@@ -296,7 +296,8 @@ public:
 
 	StringName cached_name;
 	StringName cached_name_language; // The language cached_name was made in.
-	StringName get_name();
+	// Not get_name: Resource binds that for resource_name, and Godot refuses to bind an inherited method's name again.
+	StringName get_display_name();
 	StringName get_first_name();
 	StringName get_last_name();
 };
@@ -384,8 +385,9 @@ public:
 	StringName cached_name;
 	StringName cached_name_language; // The language cached_name was made in.
 	StringName name;
-	StringName get_name();
-	void set_name(const StringName &value) { name = value; }
+	// Not get_name: Resource binds that for resource_name, and Godot refuses to bind an inherited method's name again.
+	StringName get_display_name();
+	void set_display_name(const StringName &value) { name = value; }
 
 	StringName preset_band_id;
 	StringName get_preset_band_id() const { return preset_band_id; }
@@ -538,7 +540,8 @@ public:
 	void set_id(const StringName &value) { id = value; }
 
 	StringName name;
-	StringName get_name() const { return name; }
+	// Not get_name: Resource binds that for resource_name, and Godot refuses to bind an inherited method's name again.
+	StringName get_display_name() const { return name; }
 
 	int preferred_row = 0;
 	int get_preferred_row() const { return preferred_row; }

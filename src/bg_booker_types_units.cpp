@@ -67,7 +67,7 @@ void BG_BandMember::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_equipped_passive_ids"), &BG_BandMember::get_equipped_passive_ids);
 	ClassDB::bind_method(D_METHOD("set_equipped_passive_ids"), &BG_BandMember::set_equipped_passive_ids);
 	ClassDB::bind_method(D_METHOD("is_dead"), &BG_BandMember::is_dead);
-	ClassDB::bind_method(D_METHOD("get_name"), &BG_BandMember::get_name);
+	ClassDB::bind_method(D_METHOD("get_display_name"), &BG_BandMember::get_display_name);
 	ClassDB::bind_method(D_METHOD("get_first_name"), &BG_BandMember::get_first_name);
 	ClassDB::bind_method(D_METHOD("get_last_name"), &BG_BandMember::get_last_name);
 
@@ -100,7 +100,7 @@ void BG_BandMember::_bind_methods()
 	BIND_ENUM_CONSTANT(ENEMY_MAIN_CHARACTER);
 }
 
-StringName BG_BandMember::get_name()
+StringName BG_BandMember::get_display_name()
 {
 	BG_Booker_DB *booker_db = BG_Booker_DB::get_singleton();
 	if (!BG_Booker_DB::bg_is_instance_valid(booker_db)) return cached_name;
@@ -185,8 +185,8 @@ void BG_Band::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_unique_id"), &BG_Band::set_unique_id);
 	ClassDB::bind_method(D_METHOD("get_id"), &BG_Band::get_id);
 	ClassDB::bind_method(D_METHOD("set_id"), &BG_Band::set_id);
-	ClassDB::bind_method(D_METHOD("get_name"), &BG_Band::get_name);
-	ClassDB::bind_method(D_METHOD("set_name"), &BG_Band::set_name);
+	ClassDB::bind_method(D_METHOD("get_display_name"), &BG_Band::get_display_name);
+	ClassDB::bind_method(D_METHOD("set_display_name"), &BG_Band::set_display_name);
 	ClassDB::bind_method(D_METHOD("get_preset_band_id"), &BG_Band::get_preset_band_id);
 	ClassDB::bind_method(D_METHOD("set_preset_band_id"), &BG_Band::set_preset_band_id);
 	ClassDB::bind_method(D_METHOD("get_resting"), &BG_Band::get_resting);
@@ -214,7 +214,7 @@ void BG_Band::_bind_methods()
 
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "unique_id"), "set_unique_id", "get_unique_id");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "id"), "set_id", "get_id");
-	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "name"), "set_name", "get_name");
+	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "name"), "set_display_name", "get_display_name");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "preset_band_id"), "set_preset_band_id", "get_preset_band_id");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "resting"), "set_resting", "get_resting");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "distance_traveled_this_turn"), "set_distance_traveled_this_turn", "get_distance_traveled_this_turn");
@@ -226,7 +226,7 @@ void BG_Band::_bind_methods()
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "banner_parts"), "set_banner_parts", "get_banner_parts");
 }
 
-StringName BG_Band::get_name()
+StringName BG_Band::get_display_name()
 {
 	if (!name.is_empty()) return name; // A custom name always wins.
 
@@ -389,7 +389,7 @@ void BG_Monster::_bind_methods()
 {
 	ClassDB::bind_method(D_METHOD("get_id"), &BG_Monster::get_id);
 	ClassDB::bind_method(D_METHOD("set_id"), &BG_Monster::set_id);
-	ClassDB::bind_method(D_METHOD("get_name"), &BG_Monster::get_name);
+	ClassDB::bind_method(D_METHOD("get_display_name"), &BG_Monster::get_display_name);
 	ClassDB::bind_method(D_METHOD("get_preferred_row"), &BG_Monster::get_preferred_row);
 	ClassDB::bind_method(D_METHOD("get_max_health"), &BG_Monster::get_max_health);
 	ClassDB::bind_method(D_METHOD("get_base_action_points"), &BG_Monster::get_base_action_points);

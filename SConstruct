@@ -7,7 +7,9 @@ sys.path.insert(0, Dir("#").abspath)
 from booker_paths import find_extension_path
 
 # TODO: Do not copy environment after godot-cpp/test is updated <https://github.com/godotengine/godot-cpp/blob/master/test/SConstruct>.
-env = SConscript("godot-cpp/SConstruct")
+# The Godot version the extension is built for: godot-cpp requires one, and older Godot versions won't load the DLL.
+# `scons api_version=...` overrides it.
+env = SConscript("godot-cpp/SConstruct", exports={"api_version": "4.8"})
 
 # Add source files.
 env.Append(CPPPATH=["src/"])

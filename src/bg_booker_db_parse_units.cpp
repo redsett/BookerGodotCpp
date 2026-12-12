@@ -154,7 +154,7 @@ void BG_Booker_DB::parse_caste_types(const Dictionary &data, HashMap<String, Typ
 		for (int x = 0; x < base_stat_type_values_array.size(); ++x) {
 			const Dictionary base_stat_type_values_entry = base_stat_type_values_array[x];
 
-			BG_UnitStat *new_stat = memnew(BG_UnitStat);
+			Ref<BG_UnitStat> new_stat = memnew(BG_UnitStat);
 			new_stat->id = StringName(dber_get(base_stat_type_values_entry, "damage_type"));
 			new_stat->bonus_percentage = float(dber_get(base_stat_type_values_entry, "base_bonus_percentage"));
 			new_stat->defensive_value = int(dber_get(base_stat_type_values_entry, "starting_value"));
@@ -206,7 +206,7 @@ void BG_Booker_DB::try_parse_skills_data(const Dictionary &p_skills_data)
 		const Array attribute_ids = values.keys();
 		for (int k = 0; k < attribute_ids.size(); ++k)
 		{
-			BG_Skill_LockUnLock_Condition *condition = memnew(BG_Skill_LockUnLock_Condition);
+			Ref<BG_Skill_LockUnLock_Condition> condition = memnew(BG_Skill_LockUnLock_Condition);
 			condition->condition_attribute = StringName(attribute_ids[k]);
 			condition->condition_type = BG_Skill_LockUnLock_Condition::EQUAL_TO_OR_GREATER_THAN;
 			condition->condition_value = int(values[attribute_ids[k]]);
@@ -239,7 +239,7 @@ void BG_Booker_DB::try_parse_skills_data(const Dictionary &p_skills_data)
 			continue;
 		}
 
-		BG_AttributeTreeSkillData *tree_skill = memnew(BG_AttributeTreeSkillData);
+		Ref<BG_AttributeTreeSkillData> tree_skill = memnew(BG_AttributeTreeSkillData);
 		tree_skill->effect_id = skill_id;
 		tree_skill->is_passive = String(skill.get("kind", "active")) != "active";
 		add_conditions(skill.get("unlock", Dictionary()), tree_skill->unlock_conditions);

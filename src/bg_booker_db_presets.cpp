@@ -247,7 +247,7 @@ Ref<BG_Job> BG_Booker_DB::create_preset_monster_group_by_id(const StringName &id
 }
 
 Ref<BG_Job> BG_Booker_DB::create_preset_monster_group_by_id_interal(Ref<BG_Job> &result_out, const StringName &id, Vector2i &level_range, const Dictionary &data, const HashMap<String, TypedArray<StringName>> &global_enums) const {
-	RandomNumberGenerator *rnd_gen = memnew(RandomNumberGenerator);
+	Ref<RandomNumberGenerator> rnd_gen = memnew(RandomNumberGenerator);
 
 	// Preset Monster Groups
 	const Array lines = get_sheet_by_name("Presets_Monster_Groups", data);
@@ -306,7 +306,7 @@ Ref<BG_Job> BG_Booker_DB::create_preset_monster_group_by_id_interal(Ref<BG_Job> 
 			const int spawn_count = rnd_gen->randi_range(spawn_count_range.x, spawn_count_range.y);
 			for (int y = 0; y < spawn_count; ++y) {
 
-				BG_Monster *m = memnew(BG_Monster);
+				Ref<BG_Monster> m = memnew(BG_Monster);
 				result_out->monsters.append(m);
 				m->id = StringName(dber_get(monsters_entry, "monster"));
 				m->set_job(result_out);

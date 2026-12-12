@@ -272,7 +272,7 @@ struct Gen {
 	}
 
 	double area_radius(const AreaD &a, double scale) const {
-		return std::sqrt((double)a.size * scale * ROW_HEIGHT / Math_PI);
+		return std::sqrt((double)a.size * scale * ROW_HEIGHT / Math::PI);
 	}
 
 	// --- 1. edge ---

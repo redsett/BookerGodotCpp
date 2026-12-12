@@ -241,7 +241,7 @@ void BG_Booker_DB::parse_content(const Dictionary &data, HashMap<String, TypedAr
 		// Monsters
 		//
 		if (content_type == 1) {
-			BG_Monster *monster_details = memnew(BG_Monster);
+			Ref<BG_Monster> monster_details = memnew(BG_Monster);
 			monster_types.append(monster_details);
 
 			monster_details->id = content_id;
@@ -268,7 +268,7 @@ void BG_Booker_DB::parse_content(const Dictionary &data, HashMap<String, TypedAr
 				for (int x = 0; x < stats_lines.size(); ++x) {
 					const Dictionary stats_entry = stats_lines[x];
 
-					BG_UnitStat *new_class = memnew(BG_UnitStat);
+					Ref<BG_UnitStat> new_class = memnew(BG_UnitStat);
 					new_class->id = StringName(dber_get(stats_entry, "stat_id"));
 					new_class->defensive_value = int(dber_get(stats_entry, "value"));
 

@@ -8,13 +8,13 @@ The game folder can have any name (`Booker`, `BookerGodot`, ...): `booker_paths.
 `'https://github.com/redsett/BookerGodot.git'`
 
 ### Getting started:
-1. Download and install `Git`, `Scons`, `python`(any version is fine), and `Visual Studio Code`
+1. Download and install `Git`, `Scons`, `python`, `uv` (`compile.bat` uses it to run scons on Python 3.12, since godot-cpp's generator needs 3.9 or newer), and `Visual Studio Code`
 2. Clone this repository (or a new repository with this template) with submodules.
     - Open command prompt and go to the directory ABOVE the Booker project. E.g - Assuming that the Booker project is here `C:\Projects\Booker` : `cd C:\Projects` 
 	- `git clone --recurse-submodules https://github.com/redsett/BookerGodotCpp.git`
     - `cd BookerGodotCpp`
 3. Build a debug binary for the current platform.
-    - `scons`
+    - `compile.bat`
 4. Get Castledb, by cloning this repro somewhere that you prefer : https://github.com/redsett/castle.git
 5. Copy bat files into local_bats and update the Godot exe path to where ever yours is.
     - Copy and paste `open_booker_in_editor.bat`, `play_booker.bat`, `start_castledb.bat` into the lobal_bats folder.
