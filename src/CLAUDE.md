@@ -22,6 +22,8 @@ Data parsing: `C:\Godot\Booker\BookerGodot\Docs\Systems\data-pipeline.md`.
   `bg_focus_layers.cpp`: gamepad focus (the game's `BG_FocusLayers.gd` mirrors it; change both).
   `bg_skeleton_retarget.cpp`: poses one skeleton from another rig (the game's `skill-presentations.md`).
   `bg_merge_skinned_meshes.cpp`: editor import option that merges a model's skinned mesh parts (same doc).
+  `bg_mesh_lods.cpp`: hand-made LOD levels as Godot mesh LODs: an editor import option and `BG_MeshLods.add_levels` for
+  meshes made in code (the game's `mesh-lods.md`).
   `bg_skinned_bounds.cpp`: exact bounds of a skinned model in its current pose (the game's `unit-model-3d.md`).
   `bg_battle_board_3d_builder.cpp`: native scatter pool/instance and rim/cliff skirt mesh builders for the 3D battle board,
   and the split of its board-wide meshes into chunks.

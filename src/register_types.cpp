@@ -19,6 +19,7 @@
 #include "bg_battle_board_3d_builder.hpp"
 #include "bg_board_graph_gen.hpp"
 #include "bg_fog_of_war.hpp"
+#include "bg_mesh_lods.hpp"
 // #include "bg_animation_mirror.hpp"
 #include <godot_cpp/classes/editor_plugin_registration.hpp>
 
@@ -34,6 +35,9 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_internal_class<BG_MergeSkinnedMeshesImport>();
 		ClassDB::register_internal_class<BG_MergeSkinnedMeshesEditorPlugin>();
 		EditorPlugins::add_by_type<BG_MergeSkinnedMeshesEditorPlugin>();
+		ClassDB::register_internal_class<BG_MeshLodsImport>();
+		ClassDB::register_internal_class<BG_MeshLodsEditorPlugin>();
+		EditorPlugins::add_by_type<BG_MeshLodsEditorPlugin>();
 		ClassDB::register_internal_class<BG_GestureImport>();
 		ClassDB::register_internal_class<BG_GestureImportEditorPlugin>();
 		EditorPlugins::add_by_type<BG_GestureImportEditorPlugin>();
@@ -52,6 +56,7 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_abstract_class<BG_SkinnedBounds>();
 		ClassDB::register_abstract_class<BG_BattleBoard3DBuilder>();
 		ClassDB::register_abstract_class<BG_BoardGraphGen>();
+		ClassDB::register_abstract_class<BG_MeshLods>();
 		ClassDB::register_class<BG_FogOfWarCells>();
 		ClassDB::register_class<BG_FogOfWarMap>();
 		ClassDB::register_class<BG_PortraitDetails>();
