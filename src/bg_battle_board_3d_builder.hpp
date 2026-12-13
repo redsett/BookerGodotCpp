@@ -13,7 +13,8 @@
 using namespace godot;
 
 // Native builders for the 3D battle board's scatter pool/instances (BG_BattleBoard3DScatter) and rim/interior cliff
-// skirt mesh (BG_BattleBoard3DSkirt). Keeps the per-cell and per-point inner loops out of GDScript.
+// skirt mesh (BG_BattleBoard3DSkirt), and the split of a board-wide mesh into chunks (BG_BattleBoard3DChunkedMesh).
+// Keeps the per-cell and per-point inner loops out of GDScript.
 class BG_BattleBoard3DBuilder : public Object
 {
 	GDCLASS(BG_BattleBoard3DBuilder, Object);
@@ -68,4 +69,9 @@ public:
 		const PackedByteArray &p_cell_flags,
 		const PackedInt32Array &p_cell_ramps,
 		const Dictionary &p_params);
+
+	// Splits an indexed triangle surface (Mesh.ArrayType arrays: vertices, normals, colors, UVs, UV2s, indices) into
+	// {Vector2i chunk: surface arrays}. A triangle goes to the chunk its middle is in (x, z over p_chunk_size, floored)
+	// and isn't cut, so the chunks together draw exactly the same triangles.
+	static Dictionary split_surface(const Array &p_arrays, const Vector2 &p_chunk_size);
 };

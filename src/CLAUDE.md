@@ -4,7 +4,7 @@ Data parsing: `C:\Godot\Booker\BookerGodot\Docs\Systems\data-pipeline.md`.
 
 - Build the GDExtension yourself after changing C++: `scons target=template_debug dev_build=yes debug_symbols=yes` in
   `BookerGodotCpp` (what `compile.bat` runs; minutes, so run it in the background). The editor loads the new DLL after a
-  restart. `bg_board_graph_gen.cpp` is built optimized even in dev builds (`SConstruct`).
+  restart. Files with heavy loops are built optimized even in dev builds (`_fast_names` in `SConstruct`).
 - `Booker_DB` parses `booker_dber_data.json`. Read fields with `dber_get(row, "column")` (reports a missing column)
   or `dber_find` (optional); the names must match DBer's columns. Files (read only the one you need):
   - `bg_booker_data_base.hpp`: `BG_Booker_Globals` and `Booker_DB`; include it for any data class. It pulls in
@@ -23,7 +23,10 @@ Data parsing: `C:\Godot\Booker\BookerGodot\Docs\Systems\data-pipeline.md`.
   `bg_skeleton_retarget.cpp`: poses one skeleton from another rig (the game's `skill-presentations.md`).
   `bg_merge_skinned_meshes.cpp`: editor import option that merges a model's skinned mesh parts (same doc).
   `bg_skinned_bounds.cpp`: exact bounds of a skinned model in its current pose (the game's `unit-model-3d.md`).
-  `bg_battle_board_3d_builder.cpp`: native scatter pool/instance and rim/cliff skirt mesh builders for the 3D battle board.
+  `bg_battle_board_3d_builder.cpp`: native scatter pool/instance and rim/cliff skirt mesh builders for the 3D battle board,
+  and the split of its board-wide meshes into chunks.
+  `bg_fog_of_war.cpp`: fog of war cell states (sight lines, explored cells) and the fog map the 3D board's shader reads
+  (the game's `battle-board.md`).
   `bg_board_graph_gen.cpp`: the board graph generator (the game's `board-generator-graph.md`); it must keep making the
   same boards as the GDScript version (the game's `test_board_gen.gd` checks).
   `register_types.cpp`: class registration (editor-only classes and plugins at the editor level).

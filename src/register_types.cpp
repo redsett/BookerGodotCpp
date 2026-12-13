@@ -18,6 +18,7 @@
 #include "bg_skinned_bounds.hpp"
 #include "bg_battle_board_3d_builder.hpp"
 #include "bg_board_graph_gen.hpp"
+#include "bg_fog_of_war.hpp"
 // #include "bg_animation_mirror.hpp"
 #include <godot_cpp/classes/editor_plugin_registration.hpp>
 
@@ -51,6 +52,8 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_abstract_class<BG_SkinnedBounds>();
 		ClassDB::register_abstract_class<BG_BattleBoard3DBuilder>();
 		ClassDB::register_abstract_class<BG_BoardGraphGen>();
+		ClassDB::register_class<BG_FogOfWarCells>();
+		ClassDB::register_class<BG_FogOfWarMap>();
 		ClassDB::register_class<BG_PortraitDetails>();
 		ClassDB::register_class<BG_CharacterDetails>();
 		ClassDB::register_class<BG_TutorialCardDetails>();

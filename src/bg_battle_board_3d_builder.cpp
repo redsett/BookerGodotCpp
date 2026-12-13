@@ -15,6 +15,9 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <map>
+#include <utility>
+#include <vector>
 
 using namespace godot;
 
@@ -575,6 +578,84 @@ void BG_BattleBoard3DBuilder::_bind_methods()
 	ClassDB::bind_static_method("BG_BattleBoard3DBuilder",
 		D_METHOD("build_skirt_mesh", "cell_qrs", "cell_grounds", "cell_elevations", "cell_flags", "cell_ramps", "params"),
 		&BG_BattleBoard3DBuilder::build_skirt_mesh);
+	ClassDB::bind_static_method("BG_BattleBoard3DBuilder",
+		D_METHOD("split_surface", "arrays", "chunk_size"),
+		&BG_BattleBoard3DBuilder::split_surface);
+}
+
+namespace
+{
+// The array of one vertex attribute with only the vertices in `from`, in that order. Nil when the surface has none.
+template <typename TPacked>
+Variant pick_vertices(const Variant &p_source, const std::vector<int32_t> &p_from)
+{
+	if (p_source.get_type() == Variant::NIL)
+		return Variant();
+	const TPacked source = p_source;
+	TPacked result;
+	result.resize(static_cast<int64_t>(p_from.size()));
+	const auto *src = source.ptr();
+	auto *dst = result.ptrw();
+	for (size_t i = 0; i < p_from.size(); i++)
+		dst[i] = src[p_from[i]];
+	return result;
+}
+} // namespace
+
+Dictionary BG_BattleBoard3DBuilder::split_surface(const Array &p_arrays, const Vector2 &p_chunk_size)
+{
+	Dictionary result;
+	ERR_FAIL_COND_V(p_arrays.size() != Mesh::ARRAY_MAX || p_chunk_size.x <= 0.0f || p_chunk_size.y <= 0.0f, result);
+	const PackedVector3Array vertices = p_arrays[Mesh::ARRAY_VERTEX];
+	const PackedInt32Array indices = p_arrays[Mesh::ARRAY_INDEX];
+	const int64_t triangle_count = indices.size() / 3;
+	const Vector3 *vertex = vertices.ptr();
+	const int32_t *index = indices.ptr();
+
+	std::map<std::pair<int, int>, std::vector<int32_t>> triangles_by_chunk;
+	for (int64_t t = 0; t < triangle_count; t++)
+	{
+		const Vector3 middle = (vertex[index[t * 3]] + vertex[index[t * 3 + 1]] + vertex[index[t * 3 + 2]]) / 3.0f;
+		const std::pair<int, int> chunk(
+			static_cast<int>(std::floor(middle.x / p_chunk_size.x)), static_cast<int>(std::floor(middle.z / p_chunk_size.y)));
+		triangles_by_chunk[chunk].push_back(static_cast<int32_t>(t));
+	}
+
+	// Each vertex's place in the chunk being written, or -1 when that chunk hasn't used it.
+	std::vector<int32_t> place(static_cast<size_t>(vertices.size()), -1);
+	for (const auto &entry : triangles_by_chunk)
+	{
+		std::vector<int32_t> from; // The surface's vertex behind each of the chunk's.
+		PackedInt32Array chunk_indices;
+		chunk_indices.resize(static_cast<int64_t>(entry.second.size()) * 3);
+		int32_t *out = chunk_indices.ptrw();
+		for (const int32_t t : entry.second)
+		{
+			for (int corner = 0; corner < 3; corner++)
+			{
+				const int32_t v = index[static_cast<int64_t>(t) * 3 + corner];
+				if (place[v] < 0)
+				{
+					place[v] = static_cast<int32_t>(from.size());
+					from.push_back(v);
+				}
+				*out++ = place[v];
+			}
+		}
+		for (const int32_t v : from)
+			place[v] = -1;
+
+		Array arrays;
+		arrays.resize(Mesh::ARRAY_MAX);
+		arrays[Mesh::ARRAY_VERTEX] = pick_vertices<PackedVector3Array>(p_arrays[Mesh::ARRAY_VERTEX], from);
+		arrays[Mesh::ARRAY_NORMAL] = pick_vertices<PackedVector3Array>(p_arrays[Mesh::ARRAY_NORMAL], from);
+		arrays[Mesh::ARRAY_COLOR] = pick_vertices<PackedColorArray>(p_arrays[Mesh::ARRAY_COLOR], from);
+		arrays[Mesh::ARRAY_TEX_UV] = pick_vertices<PackedVector2Array>(p_arrays[Mesh::ARRAY_TEX_UV], from);
+		arrays[Mesh::ARRAY_TEX_UV2] = pick_vertices<PackedVector2Array>(p_arrays[Mesh::ARRAY_TEX_UV2], from);
+		arrays[Mesh::ARRAY_INDEX] = chunk_indices;
+		result[Vector2i(entry.first.first, entry.first.second)] = arrays;
+	}
+	return result;
 }
 
 Dictionary BG_BattleBoard3DBuilder::build_scatter_pool(
