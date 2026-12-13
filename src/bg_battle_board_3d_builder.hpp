@@ -74,4 +74,11 @@ public:
 	// {Vector2i chunk: surface arrays}. A triangle goes to the chunk its middle is in (x, z over p_chunk_size, floored)
 	// and isn't cut, so the chunks together draw exactly the same triangles.
 	static Dictionary split_surface(const Array &p_arrays, const Vector2 &p_chunk_size);
+
+	// What the ground shader's nearest-cell search may use around each cell, so it needn't read every candidate: the bytes
+	// of an RGBA8 texture two pixels wide per cell of the terrain map. Each pixel is 32 bits, bit (dy + 2) * 5 + (dx + 2)
+	// for the cell dx columns and dy rows away: in the first the cells on this cell's level, in the second the ones whose
+	// ground isn't paved. p_masks and p_map are the cell masks' and the terrain map's RGBA8 bytes
+	// (BG_BattleBoard3D._build_cell_masks, _build_terrain_map), p_size their size.
+	static PackedByteArray build_cell_reach(const PackedByteArray &p_masks, const PackedByteArray &p_map, const Vector2i &p_size, const PackedInt32Array &p_paved_layers);
 };

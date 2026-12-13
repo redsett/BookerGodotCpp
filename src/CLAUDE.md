@@ -26,7 +26,7 @@ Data parsing: `C:\Godot\Booker\BookerGodot\Docs\Systems\data-pipeline.md`.
   meshes made in code (the game's `mesh-lods.md`).
   `bg_skinned_bounds.cpp`: exact bounds of a skinned model in its current pose (the game's `unit-model-3d.md`).
   `bg_battle_board_3d_builder.cpp`: native scatter pool/instance and rim/cliff skirt mesh builders for the 3D battle board,
-  and the split of its board-wide meshes into chunks.
+  the split of its board-wide meshes into chunks, and the cells its ground shader's search may use.
   `bg_fog_of_war.cpp`: fog of war cell states (sight lines, explored cells) and the fog map the 3D board's shader reads
   (the game's `battle-board.md`).
   `bg_board_graph_gen.cpp`: the board graph generator (the game's `board-generator-graph.md`); it must keep making the

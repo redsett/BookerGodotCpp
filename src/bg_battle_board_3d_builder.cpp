@@ -581,6 +581,68 @@ void BG_BattleBoard3DBuilder::_bind_methods()
 	ClassDB::bind_static_method("BG_BattleBoard3DBuilder",
 		D_METHOD("split_surface", "arrays", "chunk_size"),
 		&BG_BattleBoard3DBuilder::split_surface);
+	ClassDB::bind_static_method("BG_BattleBoard3DBuilder",
+		D_METHOD("build_cell_reach", "masks", "map", "size", "paved_layers"),
+		&BG_BattleBoard3DBuilder::build_cell_reach);
+}
+
+PackedByteArray BG_BattleBoard3DBuilder::build_cell_reach(const PackedByteArray &p_masks, const PackedByteArray &p_map, const Vector2i &p_size, const PackedInt32Array &p_paved_layers)
+{
+	constexpr int CHANNELS = 4;
+	constexpr int REACH = 2;
+	const int64_t cell_count = static_cast<int64_t>(p_size.x) * p_size.y;
+	PackedByteArray result;
+	ERR_FAIL_COND_V(cell_count <= 0 || p_masks.size() != cell_count * CHANNELS || p_map.size() != cell_count * CHANNELS, result);
+	const uint8_t *masks = p_masks.ptr();
+	const uint8_t *map = p_map.ptr();
+
+	// Read as the shader does: no cell counts as level 0, and as not paved.
+	std::vector<int> levels(static_cast<size_t>(cell_count));
+	std::vector<uint8_t> paved(static_cast<size_t>(cell_count), 0);
+	for (int64_t i = 0; i < cell_count; i++)
+	{
+		const int level_byte = masks[i * CHANNELS + 2];
+		levels[i] = level_byte == 0 ? 0 : level_byte - 128;
+		for (const int32_t layer : p_paved_layers)
+			if (map[i * CHANNELS + 3] == layer + 1)
+				paved[i] = 1;
+	}
+
+	result.resize(cell_count * 2 * CHANNELS);
+	uint8_t *out = result.ptrw();
+	for (int y = 0; y < p_size.y; y++)
+	{
+		for (int x = 0; x < p_size.x; x++)
+		{
+			const int own_level = levels[static_cast<size_t>(y) * p_size.x + x];
+			uint32_t same_level = 0;
+			uint32_t not_paved = 0;
+			for (int dy = -REACH; dy <= REACH; dy++)
+			{
+				for (int dx = -REACH; dx <= REACH; dx++)
+				{
+					const int cx = x + dx;
+					const int cy = y + dy;
+					const bool on_map = cx >= 0 && cy >= 0 && cx < p_size.x && cy < p_size.y;
+					const size_t cell = on_map ? static_cast<size_t>(cy) * p_size.x + cx : 0;
+					const uint32_t bit = 1u << ((dy + REACH) * (2 * REACH + 1) + dx + REACH);
+					if ((on_map ? levels[cell] : 0) == own_level)
+						same_level |= bit;
+					if (!on_map || paved[cell] == 0)
+						not_paved |= bit;
+				}
+			}
+			for (int b = 0; b < CHANNELS; b++)
+			{
+				*out++ = static_cast<uint8_t>(same_level >> (8 * b));
+			}
+			for (int b = 0; b < CHANNELS; b++)
+			{
+				*out++ = static_cast<uint8_t>(not_paved >> (8 * b));
+			}
+		}
+	}
+	return result;
 }
 
 namespace
