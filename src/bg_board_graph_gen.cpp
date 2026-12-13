@@ -27,6 +27,9 @@ constexpr int PINNED_TRIES = 16;
 constexpr double PIN_SLACK = 1.2;
 constexpr int FORCE_STEPS = 80;
 constexpr double BORDER_NOISE = 0.45;
+constexpr double FILL_NOISE = 0.16;
+constexpr double OUTSIDE_FOREST_NOISE = 0.2;
+constexpr double OUTSIDE_ROCK_NOISE = 0.25;
 constexpr int EDGE_MIN = 1;
 constexpr int EDGE_MAX = 2;
 constexpr int FRAME_WIDTH = 2;
@@ -160,6 +163,8 @@ struct Gen {
 	Dictionary live, looks, fill_tiles;
 	Array never_adjacent;
 	int separator_kind = K_GRASS;
+	double out_of_bounds_forest = 0.0, out_of_bounds_rock = 0.0;
+	double patch_size = 1.0, border_waviness = 1.0;
 	int road_tile_seed = 14;
 	Array frame_tile_seeds;
 	Vector2 ws;
@@ -470,6 +475,7 @@ struct Gen {
 				free_count++;
 		const int tries = free_count > 0 ? PLACEMENT_TRIES : ((quick || live_attempt >= 0) ? 1 : PINNED_TRIES);
 		const double margin = (double)EDGE_MAX;
+		const double bend = BORDER_NOISE * border_waviness;
 		double best_score = std::numeric_limits<double>::infinity();
 		std::vector<int> best_assign;
 		std::vector<Vector2> best_points;
@@ -506,7 +512,7 @@ struct Gen {
 			if (free_count > 0)
 				relax(points, fixed, grown, margin, scale);
 			// Each area's border noise, sampled only where it can change the result: a cell goes to the area with the
-			// lowest distance plus noise, and noise is at most BORDER_NOISE either way, so an area whose distance alone is
+			// lowest distance plus noise, and noise is at most `bend` either way, so an area whose distance alone is
 			// more than twice that above the nearest can't win. Skipping those samples gives the same assignment.
 			std::vector<Ref<FastNoiseLite>> noises(areas.size());
 			for (int a : grown)
@@ -523,13 +529,13 @@ struct Gen {
 					raw[a] = (double)w.distance_to(points[a]) / radius[a];
 					min_raw = std::min(min_raw, raw[a]);
 				}
-				const double reach = min_raw + BORDER_NOISE * 2.0 * 1.05;
+				const double reach = min_raw + bend * 2.0 * 1.05;
 				int best_id = -1;
 				double best_d = std::numeric_limits<double>::infinity();
 				for (int a : grown) {
 					if (raw[a] > reach)
 						continue;
-					const float nv = (float)((double)noises[a]->get_noise_2d(w.x, w.y) * BORDER_NOISE);
+					const float nv = (float)((double)noises[a]->get_noise_2d(w.x, w.y) * bend);
 					const double d = raw[a] + (double)nv;
 					if (d < best_d) {
 						best_d = d;
@@ -842,7 +848,7 @@ struct Gen {
 		Ref<RandomNumberGenerator> r = rng("fill");
 		Ref<FastNoiseLite> noises[5];
 		for (int k = 0; k < 5; k++)
-			noises[k] = noise((int64_t)r->randi(), 0.16);
+			noises[k] = noise((int64_t)r->randi(), FILL_NOISE / patch_size);
 		const std::vector<int> all = cells();
 		for (size_t a = 0; a < areas.size(); a++) {
 			const AreaD &ar = areas[a];
@@ -868,24 +874,29 @@ struct Gen {
 					free_cells.push_back(c);
 			for (int k = 0; k < 5; k++) {
 				const int want = (int)Math::round((double)look.get(KIND_NAMES[FILL_ORDER[k]], 0.0) * (double)area_cells.size());
-				if (want <= 0 || free_cells.empty())
-					continue;
-				std::vector<float> vals(W * H, 0.0f);
-				for (int c : free_cells) {
-					const Vector2 w = world(c) + offset;
-					vals[c] = noises[k]->get_noise_2d(w.x, w.y);
-				}
-				std::sort(free_cells.begin(), free_cells.end(), [&](int x, int y) {
-					if (vals[x] != vals[y])
-						return vals[x] > vals[y];
-					return qr(x) < qr(y);
-				});
-				const size_t take = std::min((size_t)want, free_cells.size());
-				for (size_t i = 0; i < take; i++)
-					kind[free_cells[i]] = FILL_ORDER[k];
-				free_cells.erase(free_cells.begin(), free_cells.begin() + take);
+				paint_share(free_cells, want, FILL_ORDER[k], noises[k], offset);
 			}
 		}
+	}
+
+	// Turns the `want` free cells with the highest noise into kind k and takes them out of free_cells.
+	void paint_share(std::vector<int> &free_cells, int want, int k, const Ref<FastNoiseLite> &share_noise, const Vector2 &offset) {
+		if (want <= 0 || free_cells.empty())
+			return;
+		std::vector<float> vals(W * H, 0.0f);
+		for (int c : free_cells) {
+			const Vector2 w = world(c) + offset;
+			vals[c] = share_noise->get_noise_2d(w.x, w.y);
+		}
+		std::sort(free_cells.begin(), free_cells.end(), [&](int x, int y) {
+			if (vals[x] != vals[y])
+				return vals[x] > vals[y];
+			return qr(x) < qr(y);
+		});
+		const size_t take = std::min((size_t)want, free_cells.size());
+		for (size_t i = 0; i < take; i++)
+			kind[free_cells[i]] = k;
+		free_cells.erase(free_cells.begin(), free_cells.begin() + take);
 	}
 
 	std::vector<std::vector<int>> walkable_pieces(int a) const {
@@ -1100,21 +1111,21 @@ struct Gen {
 		}
 	}
 
+	// The ground out of bounds, in clumps by noise: the biome's shares of rock and forest, the rest grass.
 	void paint_outside() {
 		Ref<RandomNumberGenerator> r = rng("outside");
-		Ref<FastNoiseLite> woods = noise((int64_t)r->randi(), 0.2);
-		Ref<FastNoiseLite> rocks = noise((int64_t)r->randi(), 0.25);
+		Ref<FastNoiseLite> woods = noise((int64_t)r->randi(), OUTSIDE_FOREST_NOISE / patch_size);
+		Ref<FastNoiseLite> rocks = noise((int64_t)r->randi(), OUTSIDE_ROCK_NOISE / patch_size);
+		std::vector<int> free_cells;
 		for (int c : cells()) {
 			if (inside[c])
 				continue;
-			const Vector2 w = world(c);
-			int k = K_OUTSIDE_GRASS;
-			if (rocks->get_noise_2d(w.x, w.y) > 0.35f)
-				k = K_OUTSIDE_ROCK;
-			else if (woods->get_noise_2d(w.x, w.y) > -0.15f)
-				k = K_OUTSIDE_FOREST;
-			kind[c] = k;
+			kind[c] = K_OUTSIDE_GRASS;
+			free_cells.push_back(c);
 		}
+		const double total = (double)free_cells.size();
+		paint_share(free_cells, (int)Math::round(out_of_bounds_rock * total), K_OUTSIDE_ROCK, rocks, Vector2());
+		paint_share(free_cells, (int)Math::round(out_of_bounds_forest * total), K_OUTSIDE_FOREST, woods, Vector2());
 	}
 
 	int tile_seed(int k, const Ref<RandomNumberGenerator> &r) const {
@@ -1306,6 +1317,10 @@ Dictionary BG_BoardGraphGen::generate(const Dictionary &p_in)
 	g.never_adjacent = p_in.get("never_adjacent", Array());
 	const int sep = Gen::kind_index(p_in.get("separator_kind", "grass"));
 	g.separator_kind = sep >= 0 ? sep : K_GRASS;
+	g.out_of_bounds_forest = p_in.get("out_of_bounds_forest", 0.0);
+	g.out_of_bounds_rock = p_in.get("out_of_bounds_rock", 0.0);
+	g.patch_size = p_in.get("patch_size", 1.0);
+	g.border_waviness = p_in.get("border_waviness", 1.0);
 	g.road_tile_seed = p_in.get("road_tile_seed", 14);
 	g.frame_tile_seeds = p_in.get("frame_tile_seeds", Array());
 	const Array areas = p_in.get("areas", Array());
