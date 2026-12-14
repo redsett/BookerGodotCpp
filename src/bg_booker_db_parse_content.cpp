@@ -301,8 +301,8 @@ void BG_Booker_DB::parse_content(const Dictionary &data, HashMap<String, TypedAr
 				}
 			}
 
-			{ // Drops (optional: monsters in DBer don't have this param yet)
-				const Array drops_lines = Array(dber_find(misc_params, "drops"));
+			{ // Drops (optional)
+				const Array drops_lines = Array(dber_find(misc_params, "item_drops"));
 				for (int x = 0; x < drops_lines.size(); ++x) {
 					const Dictionary drops_entry = drops_lines[x];
 
