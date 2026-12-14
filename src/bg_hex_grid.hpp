@@ -62,47 +62,33 @@ protected:
     static void _bind_methods();
 
 public:
+	// Layouts save these numbers, so a type keeps its own: don't renumber, and give a new one a number no type has
+	// (2 and 7 are retired).
 	enum HexVisualAssetTypes : int32_t {
-        CITY,
-		REST,
-		MONSTER_SPAWN,
-        WALL,
-        SECTION,
-        TOWN,
-        RESOURCE,
-        BAND_SPAWN,
-        BARRICADE,
-        TURRET,
-        NO_STOP_CELL,
-        MISC_VISUAL_1,
-        COMBAT_ENVIRONMENT,
-        NONE,
-        PLAY_SPACE,
-        OUT_OF_BOUNDS,
+        CITY = 0,
+		REST = 1,
+        WALL = 3,
+        SECTION = 4,
+        TOWN = 5,
+        RESOURCE = 6,
+        BARRICADE = 8,
+        TURRET = 9,
+        NO_STOP_CELL = 10,
+        MISC_VISUAL_1 = 11,
+        COMBAT_ENVIRONMENT = 12,
+        NONE = 13,
+        PLAY_SPACE = 14,
+        OUT_OF_BOUNDS = 15,
 	};
 
-    static PackedStringArray get_hex_type_names() {
-        PackedStringArray result;
-        result.append("CITY");
-        result.append("REST");
-        result.append("MONSTER_SPAWN");
-        result.append("WALL");
-        result.append("SECTION");
-        result.append("TOWN");
-        result.append("RESOURCE");
-        result.append("BAND_SPAWN");
-        result.append("BARRICADE");
-        result.append("TURRET");
-        result.append("NO_STOP_CELL");
-        result.append("MISC_VISUAL_1");
-        result.append("COMBAT_ENVIRONMENT");
-        result.append("NONE");
-        result.append("PLAY_SPACE");
-        result.append("OUT_OF_BOUNDS");
-        return result;
-    }
+    // The types' names (WALL), in the order they're listed in the board editor. Not indexed by type: see below.
+    static PackedStringArray get_hex_type_names();
+    // A type's name, or "" for a number no type has.
+    static String get_hex_type_name(int type);
+    // The type with a name, in any case (DBer's hex_types enum is lower case), or -1.
+    static int get_hex_type_by_name(const String &name);
 
-    HexVisualAssetTypes hex_type = MONSTER_SPAWN;
+    HexVisualAssetTypes hex_type = NONE;
     HexVisualAssetTypes get_hex_type() const {
         if (!hex_type_dyn.is_empty())
             return BG_HexVisualAssetData::HexVisualAssetTypes::NONE;

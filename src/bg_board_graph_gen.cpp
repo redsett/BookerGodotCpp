@@ -1059,7 +1059,7 @@ struct Gen {
 					break;
 				}
 				int pick = spots[0];
-				if (tk.first == String("BAND_SPAWN")) {
+				if (tk.first == String("PLAYER")) {
 					int best_d = 1 << 30;
 					for (int c : spots) {
 						const int d = dist(c, centre);
@@ -1245,7 +1245,7 @@ struct Gen {
 		int start = centres[deploy];
 		for (int c : marker_order)
 			for (const auto &tk : markers[c])
-				if (tk.first == String("BAND_SPAWN"))
+				if (tk.first == String("PLAYER"))
 					start = c;
 		std::vector<char> seen(W * H, 0);
 		if (start >= 0 && walkable(start)) {

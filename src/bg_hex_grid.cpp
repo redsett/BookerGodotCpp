@@ -1,5 +1,7 @@
 #include "bg_hex_grid.hpp"
 
+#include <utility>
+
 #include <climits>
 #include <queue>
 #include <vector>
@@ -35,9 +37,50 @@ void BG_HexVisualMessage::_bind_methods()
 ////
 //// BG_HexVisualAssetData
 ////
+static const std::pair<const char *, BG_HexVisualAssetData::HexVisualAssetTypes> HEX_TYPE_NAMES[] = {
+    { "CITY", BG_HexVisualAssetData::CITY },
+    { "REST", BG_HexVisualAssetData::REST },
+    { "WALL", BG_HexVisualAssetData::WALL },
+    { "SECTION", BG_HexVisualAssetData::SECTION },
+    { "TOWN", BG_HexVisualAssetData::TOWN },
+    { "RESOURCE", BG_HexVisualAssetData::RESOURCE },
+    { "BARRICADE", BG_HexVisualAssetData::BARRICADE },
+    { "TURRET", BG_HexVisualAssetData::TURRET },
+    { "NO_STOP_CELL", BG_HexVisualAssetData::NO_STOP_CELL },
+    { "MISC_VISUAL_1", BG_HexVisualAssetData::MISC_VISUAL_1 },
+    { "COMBAT_ENVIRONMENT", BG_HexVisualAssetData::COMBAT_ENVIRONMENT },
+    { "NONE", BG_HexVisualAssetData::NONE },
+    { "PLAY_SPACE", BG_HexVisualAssetData::PLAY_SPACE },
+    { "OUT_OF_BOUNDS", BG_HexVisualAssetData::OUT_OF_BOUNDS },
+};
+
+PackedStringArray BG_HexVisualAssetData::get_hex_type_names()
+{
+    PackedStringArray result;
+    for (const auto &entry : HEX_TYPE_NAMES) result.append(entry.first);
+    return result;
+}
+
+String BG_HexVisualAssetData::get_hex_type_name(int type)
+{
+    for (const auto &entry : HEX_TYPE_NAMES)
+        if ((int)entry.second == type) return entry.first;
+    return String();
+}
+
+int BG_HexVisualAssetData::get_hex_type_by_name(const String &name)
+{
+    const String upper_name = name.to_upper();
+    for (const auto &entry : HEX_TYPE_NAMES)
+        if (upper_name == entry.first) return (int)entry.second;
+    return -1;
+}
+
 void BG_HexVisualAssetData::_bind_methods()
 {
     ClassDB::bind_static_method("BG_HexVisualAssetData", D_METHOD("get_hex_type_names"), &BG_HexVisualAssetData::get_hex_type_names);
+    ClassDB::bind_static_method("BG_HexVisualAssetData", D_METHOD("get_hex_type_name", "type"), &BG_HexVisualAssetData::get_hex_type_name);
+    ClassDB::bind_static_method("BG_HexVisualAssetData", D_METHOD("get_hex_type_by_name", "name"), &BG_HexVisualAssetData::get_hex_type_by_name);
 
 	ClassDB::bind_method(D_METHOD("get_hex_type"), &BG_HexVisualAssetData::get_hex_type);
 	ClassDB::bind_method(D_METHOD("set_hex_type"), &BG_HexVisualAssetData::set_hex_type);
@@ -63,7 +106,7 @@ void BG_HexVisualAssetData::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_misc_data"), &BG_HexVisualAssetData::set_misc_data);
 
     ADD_PROPERTY(PropertyInfo(Variant::INT, "hex_type", PROPERTY_HINT_ENUM, 
-        "CITY:0,REST:1,MONSTER_SPAWN:2,WALL:3,SECTION:4,TOWN:5,RESOURCE:6,BAND_SPAWN:7,BARRICADE:8,TURRET:9,NO_STOP_CELL:10,MISC_VISUAL_1:11,COMBAT_ENVIRONMENT:12,NONE:13, PLAY_SPACE:14, OUT_OF_BOUNDS:15"), 
+        "CITY:0,REST:1,WALL:3,SECTION:4,TOWN:5,RESOURCE:6,BARRICADE:8,TURRET:9,NO_STOP_CELL:10,MISC_VISUAL_1:11,COMBAT_ENVIRONMENT:12,NONE:13, PLAY_SPACE:14, OUT_OF_BOUNDS:15"), 
         "set_hex_type", "get_hex_type");
     ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "hex_type_dyn"), "set_hex_type_dyn", "get_hex_type_dyn");
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "rotation"), "set_rotation", "get_rotation");
@@ -78,12 +121,10 @@ void BG_HexVisualAssetData::_bind_methods()
 
 	BIND_ENUM_CONSTANT(CITY);
 	BIND_ENUM_CONSTANT(REST);
-	BIND_ENUM_CONSTANT(MONSTER_SPAWN);
 	BIND_ENUM_CONSTANT(WALL);
 	BIND_ENUM_CONSTANT(SECTION);
 	BIND_ENUM_CONSTANT(TOWN);
 	BIND_ENUM_CONSTANT(RESOURCE);
-	BIND_ENUM_CONSTANT(BAND_SPAWN);
 	BIND_ENUM_CONSTANT(BARRICADE);
 	BIND_ENUM_CONSTANT(TURRET);
 	BIND_ENUM_CONSTANT(NO_STOP_CELL);
@@ -259,7 +300,7 @@ BG_HexGameSaveData::~BG_HexGameSaveData()
         case BG_HexVisualAssetData::HexVisualAssetTypes::NONE:
             return HexGameAssetTypes::NONE;
     }
-    UtilityFunctions::push_error("BG_HexGameSaveData::map_asset_type_to_game_type : Could not find type for: ", BG_HexVisualAssetData::get_hex_type_names()[type]);
+    UtilityFunctions::push_error("BG_HexGameSaveData::map_asset_type_to_game_type : Could not find type for: ", BG_HexVisualAssetData::get_hex_type_name(type));
     return HexGameAssetTypes::NONE;
 }
 

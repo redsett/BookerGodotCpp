@@ -124,7 +124,16 @@ void BG_Booker_DB::parse_battle_boards(const Dictionary &data, HashMap<String, T
 			
 			BG_BattleBoard_HexTypeDetails *new_hex_type_class = memnew(BG_BattleBoard_HexTypeDetails);
 			new_hex_type_class->id = StringName(dber_get(hex_types_entry, "id"));
-			new_hex_type_class->hex_type = int(dber_get(hex_types_entry, "type"));
+			// DBer exports an enum as its index; the type is the one with that name, so DBer's list and this one don't have
+			// to line up.
+			const TypedArray<StringName> &hex_type_names = global_enums["hex_types"];
+			const int hex_type_index = int(dber_get(hex_types_entry, "type"));
+			const String hex_type_name = hex_type_index >= 0 && hex_type_index < hex_type_names.size() ? String(hex_type_names[hex_type_index]) : String();
+			new_hex_type_class->hex_type = BG_HexVisualAssetData::get_hex_type_by_name(hex_type_name);
+			if (new_hex_type_class->hex_type < 0) {
+				godot::print_error("ERROR: Battle_Boards ", String(new_class->id), ": hex type ", String(new_hex_type_class->id), " has the unknown type \"", hex_type_name, "\".");
+				new_hex_type_class->hex_type = BG_HexVisualAssetData::NONE;
+			}
 			new_hex_type_class->destroyed_vfx_scene_path = ensure_clean_path(dber_get(hex_types_entry, "destroyed_vfx_scene"));
 			new_hex_type_class->destroyed_sfx_id = StringName(dber_get(hex_types_entry, "destroyed_sfx"));
 			new_hex_type_class->hex_visual_scene_path_override = ensure_clean_path(dber_get(hex_types_entry, "hex_visual_file_path_override"));
