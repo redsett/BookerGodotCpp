@@ -316,6 +316,10 @@ public:
 	bool pass_through_by_enemy = false;
 	bool get_pass_through_by_enemy() const { return pass_through_by_enemy; }
 
+	// Once destroyed, it leaves the battle and its cell is plain ground (BG_BattleBoard_Cells.turn_destroyed_to_ground).
+	bool walkable_when_destroyed = false;
+	bool get_walkable_when_destroyed() const { return walkable_when_destroyed; }
+
 	Dictionary misc_attributes;
 	Dictionary get_misc_attributes() const { return misc_attributes; }
 };

@@ -193,6 +193,7 @@ void BG_BattleBoard_HexTypeDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_actionable_requires_move"), &BG_BattleBoard_HexTypeDetails::get_actionable_requires_move);
 	ClassDB::bind_method(D_METHOD("get_pass_through_by_ally"), &BG_BattleBoard_HexTypeDetails::get_pass_through_by_ally);
 	ClassDB::bind_method(D_METHOD("get_pass_through_by_enemy"), &BG_BattleBoard_HexTypeDetails::get_pass_through_by_enemy);
+	ClassDB::bind_method(D_METHOD("get_walkable_when_destroyed"), &BG_BattleBoard_HexTypeDetails::get_walkable_when_destroyed);
 	ClassDB::bind_method(D_METHOD("get_misc_attributes"), &BG_BattleBoard_HexTypeDetails::get_misc_attributes);
 }
 

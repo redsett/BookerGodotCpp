@@ -149,6 +149,7 @@ void BG_Booker_DB::parse_battle_boards(const Dictionary &data, HashMap<String, T
 				new_hex_type_class->actionable_requires_move = bool(dber_get(settings_entry, "actionable_requires_move"));
 				new_hex_type_class->pass_through_by_ally = bool(dber_get(settings_entry, "pass_through_by_ally"));
 				new_hex_type_class->pass_through_by_enemy = bool(dber_get(settings_entry, "pass_through_by_enemy"));
+				new_hex_type_class->walkable_when_destroyed = bool(dber_get(settings_entry, "walkable_when_destroyed"));
 				break; // Should only ever be one entry.
 			}
 
