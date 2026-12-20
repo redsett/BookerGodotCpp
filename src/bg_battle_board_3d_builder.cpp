@@ -579,6 +579,9 @@ void BG_BattleBoard3DBuilder::_bind_methods()
 		D_METHOD("build_skirt_mesh", "cell_qrs", "cell_grounds", "cell_elevations", "cell_flags", "cell_ramps", "params"),
 		&BG_BattleBoard3DBuilder::build_skirt_mesh);
 	ClassDB::bind_static_method("BG_BattleBoard3DBuilder",
+		D_METHOD("build_rock_mesh", "cell_qrs", "cell_elevations", "cell_flags", "params"),
+		&BG_BattleBoard3DBuilder::build_rock_mesh);
+	ClassDB::bind_static_method("BG_BattleBoard3DBuilder",
 		D_METHOD("split_surface", "arrays", "chunk_size"),
 		&BG_BattleBoard3DBuilder::split_surface);
 	ClassDB::bind_static_method("BG_BattleBoard3DBuilder",

@@ -70,6 +70,15 @@ public:
 		const PackedInt32Array &p_cell_ramps,
 		const Dictionary &p_params);
 
+	// The rock massifs for a board's rock cells (bg_battle_board_3d_rocks.cpp). p_cell_flags: bit 1 out of bounds, bit 2
+	// only counted as rock (a closed cracked wall); p_params: parity, oob_dim. Returns {"surface": Mesh.ArrayType arrays,
+	// "tuft_xforms": Array of Transform3D, "tuft_colors": PackedColorArray}, or an empty Dictionary when there's no rock.
+	static Dictionary build_rock_mesh(
+		const TypedArray<Vector2i> &p_cell_qrs,
+		const PackedFloat32Array &p_cell_elevations,
+		const PackedByteArray &p_cell_flags,
+		const Dictionary &p_params);
+
 	// Splits an indexed triangle surface (Mesh.ArrayType arrays: vertices, normals, colors, UVs, UV2s, indices) into
 	// {Vector2i chunk: surface arrays}. A triangle goes to the chunk its middle is in (x, z over p_chunk_size, floored)
 	// and isn't cut, so the chunks together draw exactly the same triangles.
