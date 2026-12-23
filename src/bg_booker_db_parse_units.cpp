@@ -22,8 +22,6 @@ void BG_Booker_DB::parse_bands(const Dictionary &data, HashMap<String, TypedArra
 	for (int i = 0; i < lines.size(); ++i) {
 		const Dictionary entry = lines[i];
 
-		band_info->num_band_members_for_hire = int(dber_get(entry, "num_band_members_for_hire"));
-		band_info->rest_recovery_speed = float(dber_get(entry, "rest_recovery_speed"));
 		band_info->knocked_out_turns = int(dber_get(entry, "knocked_out_turns"));
 		const Variant band_sizes_min_max = dber_get(entry, "band_sizes_min_max");
 		band_info->band_size_min_max = Vector2(float(Array(band_sizes_min_max)[0]), float(Array(band_sizes_min_max)[1]));

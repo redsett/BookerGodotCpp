@@ -669,15 +669,9 @@ public:
 	Vector2 band_size_min_max;
 	Vector2 get_band_size_min_max() const { return band_size_min_max; }
 
-	int num_band_members_for_hire = 0;
-	int get_num_band_members_for_hire() const { return num_band_members_for_hire; }
-
 	TypedArray<BG_UnitCaste> unit_castes;
 	TypedArray<BG_UnitCaste> get_unit_castes() const { return unit_castes; }
 	BG_UnitCaste *get_caste_by_id(const StringName &id, bool return_parent) const;
-
-	float rest_recovery_speed = 0.0;
-	float get_rest_recovery_speed() const { return rest_recovery_speed; }
 
 	int knocked_out_turns = 0;
 	int get_knocked_out_turns() const { return knocked_out_turns; }

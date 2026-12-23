@@ -484,10 +484,8 @@ void BG_BandInfo::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_first_names"), &BG_BandInfo::get_first_names);
 	ClassDB::bind_method(D_METHOD("get_last_names"), &BG_BandInfo::get_last_names);
 	ClassDB::bind_method(D_METHOD("get_band_size_min_max"), &BG_BandInfo::get_band_size_min_max);
-	ClassDB::bind_method(D_METHOD("get_num_band_members_for_hire"), &BG_BandInfo::get_num_band_members_for_hire);
 	ClassDB::bind_method(D_METHOD("get_unit_castes"), &BG_BandInfo::get_unit_castes);
 	ClassDB::bind_method(D_METHOD("get_caste_by_id"), &BG_BandInfo::get_caste_by_id);
-	ClassDB::bind_method(D_METHOD("get_rest_recovery_speed"), &BG_BandInfo::get_rest_recovery_speed);
 	ClassDB::bind_method(D_METHOD("get_knocked_out_turns"), &BG_BandInfo::get_knocked_out_turns);
 }
 
