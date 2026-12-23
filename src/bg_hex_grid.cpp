@@ -724,7 +724,7 @@ int BG_HexGrid::get_elevation_step_cost(const Vector2i &from_qr, const Vector2i 
     const int effective_dh = (dh > 0 && cell_ramps.has(from_qr)) ? (dh - 1) : dh;
     switch (effective_dh) {
         case 3:  return 5; // +1.5 levels (e.g. flat 0 -> ramp 1)
-        case 2:  return 4; // +1.0 level (e.g. flat 0 -> flat 1)
+        case 2:  return 2; // +1.0 level (e.g. flat 0 -> flat 1)
         case 1:  return 1; // +0.5 level (e.g. flat 0 -> ramp 0, or ramp 0 -> ramp 1)
         case 0:
         case -1:
