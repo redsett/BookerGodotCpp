@@ -68,6 +68,5 @@ class BG_BandNameInfo;
 class BG_Job;
 class BG_Monster;
 class BG_BandInfo;
-class BG_ActStats;
 class BG_BookerSkillTreeSlotDetails;
 class BG_CityInfo;

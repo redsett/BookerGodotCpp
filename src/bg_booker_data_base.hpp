@@ -9,11 +9,14 @@
 #include "bg_booker_types_content.hpp"
 #include "bg_booker_types_world.hpp"
 #include "bg_booker_types_units.hpp"
+#include "bg_tunables.hpp"
 
 
 ////
 //// BG_Booker_Globals
 ////
+// Values the whole game shares. Most are tunables (bg_tunables.hpp), read live by their getters; the rest are parsed
+// from DBer's Misc_Globals and other sheets.
 class BG_Booker_Globals : public Object
 {
 	GDCLASS(BG_Booker_Globals, Object);
@@ -28,133 +31,79 @@ public:
 	Dictionary global_curves;
 	Dictionary get_global_curves() const { return global_curves; }
 
-	int starting_reputation = 0;
-	int get_starting_reputation() const { return starting_reputation; }
+	int get_starting_reputation() const { return BG_Tunables::get_singleton()->get_int("economy.starting_reputation"); }
 
-	float chance_of_no_drop = 0.0;
-	float get_chance_of_no_drop() const { return chance_of_no_drop; }
+	float get_chance_of_no_drop() const { return BG_Tunables::get_singleton()->get_float("fight_rewards.chance_of_no_drop"); }
 
-	int combat_rounds_per_combat = 0;
-	int get_combat_rounds_per_combat() const { return combat_rounds_per_combat; }
+	int get_combat_rounds_per_combat() const { return BG_Tunables::get_singleton()->get_int("combat.rounds_per_fight"); }
 	
-	int max_resistance_soft_cap = 0;
-	int get_max_resistance_soft_cap() const { return max_resistance_soft_cap; }
+	int get_max_resistance_soft_cap() const { return BG_Tunables::get_singleton()->get_int("combat.resistance_soft_cap"); }
 
-	int max_resistance_hard_cap = 0;
-	int get_max_resistance_hard_cap() const { return max_resistance_hard_cap; }
+	int get_max_resistance_hard_cap() const { return BG_Tunables::get_singleton()->get_int("combat.resistance_hard_cap"); }
 
 	TypedArray<BG_CityInfo> city_info;
 	TypedArray<BG_CityInfo> get_city_info() const { return city_info; }
 
-	//MyCustomClass* result = dynamic_cast<MyCustomClass*>(container.object());
-	TypedArray<BG_ActStats> act_stats;
-	TypedArray<BG_ActStats> get_act_stats() const { return act_stats; }
-
-	TypedArray<float> monster_element_distribution;
-	TypedArray<float> get_monster_element_distribution() const { return monster_element_distribution; }
-
 	// Teir Values
-	TypedArray<int> sell_tier_values;
-	TypedArray<int> get_sell_tier_values() const { return sell_tier_values; }
+	TypedArray<int> get_sell_tier_values() const { return BG_Tunables::get_singleton()->get_int_list("economy.value_per_tier"); }
 
-	TypedArray<int> fame_tier_values;
-	TypedArray<int> get_fame_tier_values() const { return fame_tier_values; }
+	TypedArray<int> get_fame_tier_values() const { return BG_Tunables::get_singleton()->get_int_list("economy.fame_per_tier"); }
 
-	TypedArray<int> durability_teir_values;
-	TypedArray<int> get_durability_teir_values() const { return durability_teir_values; }
+	TypedArray<int> get_durability_teir_values() const { return BG_Tunables::get_singleton()->get_int_list("economy.durability_per_tier"); }
 
 	// Teir Value Multipliers
-	TypedArray<float> equipment_value_rarity_multiplier;
-	TypedArray<float> get_equipment_value_rarity_multiplier() const { return equipment_value_rarity_multiplier; }
+	TypedArray<float> get_equipment_value_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.equipment_value_per_rarity"); }
 
-	TypedArray<float> beast_part_value_rarity_multiplier;
-	TypedArray<float> get_beast_part_value_rarity_multiplier() const { return beast_part_value_rarity_multiplier; }
+	TypedArray<float> get_beast_part_value_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.beast_part_value_per_rarity"); }
 
-	TypedArray<float> extra_beast_part_value_rarity_multiplier_while_grafted;
-	TypedArray<float> get_extra_beast_part_value_rarity_multiplier_while_grafted() const { return extra_beast_part_value_rarity_multiplier_while_grafted; }
+	TypedArray<float> get_extra_beast_part_value_rarity_multiplier_while_grafted() const { return BG_Tunables::get_singleton()->get_float_list("economy.grafted_beast_part_value_per_rarity"); }
 
-	TypedArray<float> equipment_durability_rarity_multiplier;
-	TypedArray<float> get_equipment_durability_rarity_multiplier() const { return equipment_durability_rarity_multiplier; }
+	TypedArray<float> get_equipment_durability_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.equipment_durability_per_rarity"); }
 
-	TypedArray<float> beast_part_durability_rarity_multiplier;
-	TypedArray<float> get_beast_part_durability_rarity_multiplier() const { return beast_part_durability_rarity_multiplier; }
+	TypedArray<float> get_beast_part_durability_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.beast_part_durability_per_rarity"); }
 
-	TypedArray<float> equipment_fame_rarity_multiplier;
-	TypedArray<float> get_equipment_fame_rarity_multiplier() const { return equipment_fame_rarity_multiplier; }
+	TypedArray<float> get_equipment_fame_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.equipment_fame_per_rarity"); }
 
-	TypedArray<float> beast_part_fame_rarity_multiplier;
-	TypedArray<float> get_beast_part_fame_rarity_multiplier() const { return beast_part_fame_rarity_multiplier; }
+	TypedArray<float> get_beast_part_fame_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.beast_part_fame_per_rarity"); }
 
-	float inventory_sell_multiplier = 0.0;
-	float get_inventory_sell_multiplier() const { return inventory_sell_multiplier; }
+	float get_inventory_sell_multiplier() const { return BG_Tunables::get_singleton()->get_float("economy.inventory_sell_multiplier"); }
 
-	float item_passive_income_multiplier = 0.0;
-	float get_item_passive_income_multiplier() const { return item_passive_income_multiplier; }
-
-	float percent_amount_to_add_on_same_element_per_damage_value = 0.0;
-	float get_percent_amount_to_add_on_same_element_per_damage_value() const { return percent_amount_to_add_on_same_element_per_damage_value; }
-	
-	float percent_amount_to_subtract_on_weak_element_per_damage_value = 0.0;
-	float get_percent_amount_to_subtract_on_weak_element_per_damage_value() const { return percent_amount_to_subtract_on_weak_element_per_damage_value; }
+	float get_item_passive_income_multiplier() const { return BG_Tunables::get_singleton()->get_float("economy.item_passive_income_multiplier"); }
 
 	// QTE multipliers
-	float hit_perfect_timing_multiplier = 0.0;
-	float get_hit_perfect_timing_multiplier() const { return hit_perfect_timing_multiplier; }
+	float get_hit_perfect_timing_multiplier() const { return BG_Tunables::get_singleton()->get_float("qte.hit_perfect_damage"); }
 
-	float hit_good_timing_multiplier = 0.0;
-	float get_hit_good_timing_multiplier() const { return hit_good_timing_multiplier; }
+	float get_hit_good_timing_multiplier() const { return BG_Tunables::get_singleton()->get_float("qte.hit_good_damage"); }
 
-	float parry_perfect_timing_multiplier = 0.0;
-	float get_parry_perfect_timing_multiplier() const { return parry_perfect_timing_multiplier; }
+	float get_parry_perfect_timing_multiplier() const { return BG_Tunables::get_singleton()->get_float("qte.parry_perfect_damage"); }
 
-	float parry_good_timing_multiplier = 0.0;
-	float get_parry_good_timing_multiplier() const { return parry_good_timing_multiplier; }
+	float get_parry_good_timing_multiplier() const { return BG_Tunables::get_singleton()->get_float("qte.parry_good_damage"); }
 
-	float crit_qte_perfect_window = 0.0;
-	float get_crit_qte_perfect_window() const { return crit_qte_perfect_window; }
+	float get_crit_qte_perfect_window() const { return BG_Tunables::get_singleton()->get_float("qte.perfect_window"); }
 
-	float crit_qte_window_additive = 0.0;
-	float get_crit_qte_window_additive() const { return crit_qte_window_additive; }
+	float get_crit_qte_window_additive() const { return BG_Tunables::get_singleton()->get_float("qte.good_window"); }
 
 	// Seconds before an action animation's "hit" tag that its QTE starts. The same for every animation, so the
 	// QTE indicator always gives the same warning.
-	float crit_qte_lead_seconds = 0.0;
-	float get_crit_qte_lead_seconds() const { return crit_qte_lead_seconds; }
+	float get_crit_qte_lead_seconds() const { return BG_Tunables::get_singleton()->get_float("qte.lead_seconds"); }
 
 	// Seconds added to the good window's late side only: players miss late more often than early.
-	float crit_qte_late_extra = 0.0;
-	float get_crit_qte_late_extra() const { return crit_qte_late_extra; }
+	float get_crit_qte_late_extra() const { return BG_Tunables::get_singleton()->get_float("qte.late_extra"); }
 	
 	// Day Night Cycle
-	int day_night_cycle_turns_per_day = 0;
-	int get_day_night_cycle_turns_per_day() const { return day_night_cycle_turns_per_day; }
+	int get_day_night_cycle_turns_per_day() const { return BG_Tunables::get_singleton()->get_int("campaign.turns_per_day"); }
 
-	float percentage_of_day_is_day_time = 0.0;
-	float get_percentage_of_day_is_day_time() const { return percentage_of_day_is_day_time; }
+	float get_percentage_of_day_is_day_time() const { return BG_Tunables::get_singleton()->get_float("campaign.day_time_fraction"); }
 
-	TypedArray<int> day_cycle_offset_per_act;
-	TypedArray<int> get_day_cycle_offset_per_act() const { return day_cycle_offset_per_act; }
+	TypedArray<int> get_day_cycle_offset_per_act() const { return BG_Tunables::get_singleton()->get_int_list("campaign.day_offset_per_act"); }
 
-	float band_action_points_fatigue_rate = 0.0;
-	float get_band_action_points_fatigue_rate() const { return band_action_points_fatigue_rate; }
+	int get_exp_when_source_unit_damaged() const { return BG_Tunables::get_singleton()->get_int("progression.exp_per_hit_taken"); }
 
-	float monster_action_points_fatigue_rate = 0.0;
-	float get_monster_action_points_fatigue_rate() const { return monster_action_points_fatigue_rate; }
+	int get_exp_when_enemy_killed() const { return BG_Tunables::get_singleton()->get_int("progression.exp_per_kill"); }
 
-	float action_points_rest_rate = 0.0;
-	float get_action_points_rest_rate() const { return action_points_rest_rate; }
+	int get_exp_when_ap_consumed() const { return BG_Tunables::get_singleton()->get_int("progression.exp_per_action_point"); }
 
-	int exp_when_source_unit_damaged = 0;
-	int get_exp_when_source_unit_damaged() const { return exp_when_source_unit_damaged; }
-
-	int exp_when_enemy_killed = 0;
-	int get_exp_when_enemy_killed() const { return exp_when_enemy_killed; }
-
-	int exp_when_ap_consumed = 0;
-	int get_exp_when_ap_consumed() const { return exp_when_ap_consumed; }
-
-	int attribute_points_per_level = 0;
-	int get_attribute_points_per_level() const { return attribute_points_per_level; }
+	int get_attribute_points_per_level() const { return BG_Tunables::get_singleton()->get_int("progression.attribute_points_per_level"); }
 };
 
 

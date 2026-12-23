@@ -18,6 +18,8 @@ Data parsing: `C:\Godot\Booker\BookerGodot\Docs\Systems\data-pipeline.md`.
   - `bg_booker_types_{world,content,units}.cpp`: data class methods and bindings.
   - `bg_dber_read.hpp`: shared helpers (`dber_get`, `get_sheet_by_name`, `ensure_clean_path`, colors).
   - A new sheet parser: add a `parse_<sheet>` member (declare it in the header) and call it from `try_parse_bder_data`.
+- `bg_tunables.*`: the `Tunables` singleton, which reads the game's `Tunables/*.ini` (the game's `tunables.md`).
+  `BG_Booker_Globals`' getters for those values read it.
 - `bg_attributes_logic.*`: talent tree conditions and states. `bg_hex_grid.cpp`: hex pathfinding.
   `bg_focus_layers.cpp`: gamepad focus (the game's `BG_FocusLayers.gd` mirrors it; change both).
   `bg_skeleton_retarget.cpp`: poses one skeleton from another rig (the game's `skill-presentations.md`).

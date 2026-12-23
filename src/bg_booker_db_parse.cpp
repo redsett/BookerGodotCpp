@@ -404,117 +404,12 @@ void BG_Booker_DB::parse_mail_data(const Dictionary &data, HashMap<String, Typed
 	}
 }
 
-// Misc Globals
+// Misc Globals: what's left in DBer's sheet. The other shared values are tunables (bg_tunables.hpp).
 void BG_Booker_DB::parse_misc_globals(const Dictionary &data, HashMap<String, TypedArray<StringName>> &global_enums)
 {
 	const Array lines = get_sheet_by_name("Misc_Globals", data);
 	for (int i = 0; i < lines.size(); ++i) {
 		const Dictionary entry = lines[i];
-
-		globals->starting_reputation = int(dber_get(entry, "starting_reputation"));
-		globals->inventory_sell_multiplier = float(dber_get(entry, "inventory_sell_multiplier"));
-		globals->item_passive_income_multiplier = float(dber_get(entry, "item_passive_income_multiplier"));
-		globals->chance_of_no_drop = float(dber_get(entry, "chance_of_no_drop"));
-
-		// Weeks per act & Job globals.
-		const Array weeks_per_act_array = dber_get(entry, "weeks_per_act");
-		const Array job_globals_array = dber_get(entry, "job_globals");
-		for (int x = 0; x < weeks_per_act_array.size(); ++x) {
-			const Dictionary weeks_per_act_entry = weeks_per_act_array[x];
-			const Dictionary job_globals_entry = job_globals_array[x];
-
-			BG_ActStats *new_act_stats = memnew(BG_ActStats);
-			new_act_stats->total_week_count = int(dber_get(weeks_per_act_entry, "weeks_count"));
-
-			if (globals->combat_rounds_per_combat == 0)
-				globals->combat_rounds_per_combat = int(dber_get(job_globals_entry, "combat_rounds_per_combat"));
-
-			globals->act_stats.append(new_act_stats);
-		}
-
-		// QTE Values
-		const Array qte_values_array = dber_get(entry, "qte_values");
-		for (int x = 0; x < qte_values_array.size(); ++x) {
-			const Dictionary qte_values_entry = qte_values_array[x];
-
-			globals->hit_perfect_timing_multiplier = float(dber_get(qte_values_entry, "hit_perfect_timing_multiplier"));
-			globals->hit_good_timing_multiplier = float(dber_get(qte_values_entry, "hit_good_timing_multiplier"));
-			globals->parry_perfect_timing_multiplier = float(dber_get(qte_values_entry, "parry_perfect_timing_multiplier"));
-			globals->parry_good_timing_multiplier = float(dber_get(qte_values_entry, "parry_good_timing_multiplier"));
-			globals->crit_qte_perfect_window = float(dber_get(qte_values_entry, "crit_qte_perfect_window"));
-			globals->crit_qte_window_additive = float(dber_get(qte_values_entry, "crit_qte_window_additive"));
-			globals->crit_qte_lead_seconds = float(dber_get(qte_values_entry, "crit_qte_lead_seconds"));
-			globals->crit_qte_late_extra = float(dber_get(qte_values_entry, "crit_qte_late_extra"));
-		}
-
-		// Monster Element Distribution
-		const Variant monster_element_distribution = dber_get(entry, "monster_element_distribution");
-		const Array monster_element_distribution_array = monster_element_distribution;
-		for (int x = 0; x < monster_element_distribution_array.size(); ++x) {
-			const Dictionary monster_element_distribution_entry = monster_element_distribution_array[x];
-
-			globals->monster_element_distribution.append(float(dber_get(monster_element_distribution_entry, "percentage")));
-		}
-
-		// Max Resistance
-		const Array max_resistance_array = dber_get(entry, "max_resistance");
-		for (int x = 0; x < max_resistance_array.size(); ++x) {
-			const Dictionary max_resistance_entry = max_resistance_array[x];
-
-			globals->max_resistance_soft_cap = int(dber_get(max_resistance_entry, "max_resistance_soft_cap"));
-			globals->max_resistance_hard_cap = int(dber_get(max_resistance_entry, "max_resistance_hard_cap"));
-		}
-
-		// Damage Resistance Modifiers
-		const Array damage_resistance_modifiers_array = dber_get(entry, "damage_resistance_modifiers");
-		for (int x = 0; x < damage_resistance_modifiers_array.size(); ++x) {
-			const Dictionary damage_resistance_modifiers_entry = damage_resistance_modifiers_array[x];
-
-			globals->percent_amount_to_add_on_same_element_per_damage_value = float(dber_get(damage_resistance_modifiers_entry, "percent_amount_to_add_on_same_element_per_damage_value"));
-			globals->percent_amount_to_subtract_on_weak_element_per_damage_value = float(dber_get(damage_resistance_modifiers_entry, "percent_amount_to_subtract_on_weak_element_per_damage_value"));
-		}
-
-		// Item Teir Values
-		const Array item_teir_values_array = dber_get(entry, "item_teir_values");
-		for (int x = 0; x < item_teir_values_array.size(); ++x) {
-			const Dictionary item_teir_values_entry = item_teir_values_array[x];
-
-			globals->sell_tier_values.append(int(dber_get(item_teir_values_entry, "sell_tier_values")));
-			globals->fame_tier_values.append(int(dber_get(item_teir_values_entry, "fame_tier_values")));
-			globals->durability_teir_values.append(int(dber_get(item_teir_values_entry, "durability_teir_values")));
-		}
-
-		// Item Teir Rarity Multipliers
-		const Array item_teir_rarity_multipliers_array = dber_get(entry, "item_teir_rarity_multipliers");
-		for (int x = 0; x < item_teir_rarity_multipliers_array.size(); ++x) {
-			const Dictionary item_teir_rarity_multipliers_entry = item_teir_rarity_multipliers_array[x];
-
-			globals->equipment_value_rarity_multiplier.append(float(dber_get(item_teir_rarity_multipliers_entry, "equipment_value_rarity_multiplier")));
-			globals->beast_part_value_rarity_multiplier.append(float(dber_get(item_teir_rarity_multipliers_entry, "beast_part_value_rarity_multiplier")));
-			globals->extra_beast_part_value_rarity_multiplier_while_grafted.append(float(dber_get(item_teir_rarity_multipliers_entry, "extra_beast_part_value_rarity_multiplier_while_grafted")));
-			globals->equipment_durability_rarity_multiplier.append(float(dber_get(item_teir_rarity_multipliers_entry, "equipment_durability_rarity_multiplier")));
-			globals->beast_part_durability_rarity_multiplier.append(float(dber_get(item_teir_rarity_multipliers_entry, "beast_part_durability_rarity_multiplier")));
-			globals->equipment_fame_rarity_multiplier.append(float(dber_get(item_teir_rarity_multipliers_entry, "equipment_fame_rarity_multiplier")));
-			globals->beast_part_fame_rarity_multiplier.append(float(dber_get(item_teir_rarity_multipliers_entry, "beast_part_fame_rarity_multiplier")));
-		}
-
-		// Day Night Cycle
-		const Array day_night_cycle_array = dber_get(entry, "day_night_cycle");
-		for (int x = 0; x < day_night_cycle_array.size(); ++x) {
-			const Dictionary day_night_cycle_entry = day_night_cycle_array[x];
-
-			globals->day_night_cycle_turns_per_day = int(dber_get(day_night_cycle_entry, "turns_per_day"));
-			// UtilityFunctions::print(globals->day_night_cycle_turns_per_day);
-			globals->percentage_of_day_is_day_time = float(dber_get(day_night_cycle_entry, "percentage_of_day_is_day_time"));
-
-			const Variant day_cycle_offset_per_act = dber_get(day_night_cycle_entry, "day_cycle_offset_per_act");
-			const Array day_cycle_offset_per_act_array = day_cycle_offset_per_act;
-			for (int y = 0; y < day_cycle_offset_per_act_array.size(); ++y) {
-				const Dictionary day_cycle_offset_per_act_entry = day_cycle_offset_per_act_array[y];
-
-				globals->day_cycle_offset_per_act.append(int(dber_get(day_cycle_offset_per_act_entry, "offset")));
-			}
-		}
 
 		// Marketplace
 		market_place_data = memnew(BG_MarketplaceData);
@@ -553,34 +448,6 @@ void BG_Booker_DB::parse_misc_globals(const Dictionary &data, HashMap<String, Ty
 				}
 				market_place_data->entries.append(new_marketplace_entry_data);
 			}
-		}
-
-		// Action Points
-		const Array action_points_array = dber_get(entry, "action_points");
-		for (int x = 0; x < action_points_array.size(); ++x) {
-			const Dictionary action_points_entry = action_points_array[x];
-
-			globals->band_action_points_fatigue_rate = float(dber_get(action_points_entry, "band_action_points_fatigue_rate"));
-			globals->monster_action_points_fatigue_rate = float(dber_get(action_points_entry, "monster_action_points_fatigue_rate"));
-			globals->action_points_rest_rate = float(dber_get(action_points_entry, "action_points_rest_rate"));
-		}
-
-		// Experience Points
-		const Array experience_points_array = dber_get(entry, "experience_points");
-		for (int x = 0; x < experience_points_array.size(); ++x) {
-			const Dictionary experience_points_entry = experience_points_array[x];
-
-			globals->exp_when_source_unit_damaged = int(dber_get(experience_points_entry, "exp_when_source_unit_damaged"));
-			globals->exp_when_enemy_killed = int(dber_get(experience_points_entry, "exp_when_enemy_killed"));
-			globals->exp_when_ap_consumed = int(dber_get(experience_points_entry, "exp_when_ap_consumed"));
-		}
-
-		// Level Up
-		const Array level_up_array = dber_get(entry, "level_up");
-		for (int x = 0; x < level_up_array.size(); ++x) {
-			const Dictionary level_up_entry = level_up_array[x];
-
-			globals->attribute_points_per_level = int(dber_get(level_up_entry, "attribute_points_per_level"));
 		}
 	}
 }

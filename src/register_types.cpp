@@ -20,11 +20,13 @@
 #include "bg_board_graph_gen.hpp"
 #include "bg_fog_of_war.hpp"
 #include "bg_mesh_lods.hpp"
+#include "bg_tunables.hpp"
 // #include "bg_animation_mirror.hpp"
 #include <godot_cpp/classes/editor_plugin_registration.hpp>
 
 using namespace godot;
 
+static BG_Tunables *_tunables;
 static BG_Booker_DB *_booker_db;
 static BG_Focus_Layers *_focus_layers;
 
@@ -111,9 +113,9 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_class<BG_EventResourceDetails>();
 		ClassDB::register_class<BG_JobMonsterDetails>();
 		ClassDB::register_class<BG_JobDetails>();
-		ClassDB::register_class<BG_ActStats>();
 		ClassDB::register_class<BG_BookerSkillTreeSlotDetails>();
 		ClassDB::register_class<BG_CityInfo>();
+		ClassDB::register_class<BG_Tunables>();
 		ClassDB::register_class<BG_Booker_Globals>();
 		ClassDB::register_class<BG_Booker_DB>();
 
@@ -133,8 +135,10 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		// ClassDB::register_class<BG_AnimationMirrorData>();
 		// ClassDB::register_class<BG_AnimationMirror>();
 
+		_tunables = memnew(BG_Tunables); // First: Booker_DB's globals read it.
 		_booker_db = memnew(BG_Booker_DB);
 		_focus_layers = memnew(BG_Focus_Layers);
+		Engine::get_singleton()->register_singleton("Tunables", BG_Tunables::get_singleton());
 		Engine::get_singleton()->register_singleton("Booker_DB", BG_Booker_DB::get_singleton());
 		Engine::get_singleton()->register_singleton("Focus_Layers", BG_Focus_Layers::get_singleton());
 	}
@@ -148,6 +152,8 @@ void gdextension_terminate(ModuleInitializationLevel p_level)
 		memdelete(_booker_db);
 		Engine::get_singleton()->unregister_singleton("Focus_Layers");
 		memdelete(_focus_layers);
+		Engine::get_singleton()->unregister_singleton("Tunables");
+		memdelete(_tunables);
 	}
 }
 

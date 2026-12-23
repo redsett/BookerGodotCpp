@@ -746,22 +746,6 @@ public:
 
 
 ////
-//// BG_ActStats
-////
-class BG_ActStats : public Object
-{
-	GDCLASS(BG_ActStats, Object);
-
-protected:
-	static void _bind_methods();
-
-public:
-	int total_week_count = 0;
-	int get_total_week_count() const { return total_week_count; }
-};
-
-
-////
 //// BG_BookerSkillTreeSlotDetails
 ////
 class BG_BookerSkillTreeSlotDetails : public Object

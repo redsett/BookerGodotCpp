@@ -455,14 +455,6 @@ BG_AudioData::~BG_AudioData()
 }
 
 ////
-//// BG_ActStats
-////
-void BG_ActStats::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_total_week_count"), &BG_ActStats::get_total_week_count);
-}
-
-////
 //// BG_BookerSkillTreeSlotDetails
 ////
 void BG_BookerSkillTreeSlotDetails::_bind_methods()
@@ -501,8 +493,6 @@ void BG_Booker_Globals::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_max_resistance_soft_cap"), &BG_Booker_Globals::get_max_resistance_soft_cap);
 	ClassDB::bind_method(D_METHOD("get_max_resistance_hard_cap"), &BG_Booker_Globals::get_max_resistance_hard_cap);
 	ClassDB::bind_method(D_METHOD("get_city_info"), &BG_Booker_Globals::get_city_info);
-	ClassDB::bind_method(D_METHOD("get_act_stats"), &BG_Booker_Globals::get_act_stats);
-	ClassDB::bind_method(D_METHOD("get_monster_element_distribution"), &BG_Booker_Globals::get_monster_element_distribution);
 
 	ClassDB::bind_method(D_METHOD("get_sell_tier_values"), &BG_Booker_Globals::get_sell_tier_values);
 	ClassDB::bind_method(D_METHOD("get_fame_tier_values"), &BG_Booker_Globals::get_fame_tier_values);
@@ -519,8 +509,6 @@ void BG_Booker_Globals::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_inventory_sell_multiplier"), &BG_Booker_Globals::get_inventory_sell_multiplier);
 	ClassDB::bind_method(D_METHOD("get_item_passive_income_multiplier"), &BG_Booker_Globals::get_item_passive_income_multiplier);
 
-	ClassDB::bind_method(D_METHOD("get_percent_amount_to_add_on_same_element_per_damage_value"), &BG_Booker_Globals::get_percent_amount_to_add_on_same_element_per_damage_value);
-	ClassDB::bind_method(D_METHOD("get_percent_amount_to_subtract_on_weak_element_per_damage_value"), &BG_Booker_Globals::get_percent_amount_to_subtract_on_weak_element_per_damage_value);
 
 	ClassDB::bind_method(D_METHOD("get_hit_perfect_timing_multiplier"), &BG_Booker_Globals::get_hit_perfect_timing_multiplier);
 	ClassDB::bind_method(D_METHOD("get_hit_good_timing_multiplier"), &BG_Booker_Globals::get_hit_good_timing_multiplier);
@@ -535,9 +523,6 @@ void BG_Booker_Globals::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_percentage_of_day_is_day_time"), &BG_Booker_Globals::get_percentage_of_day_is_day_time);
 	ClassDB::bind_method(D_METHOD("get_day_cycle_offset_per_act"), &BG_Booker_Globals::get_day_cycle_offset_per_act);
 
-	ClassDB::bind_method(D_METHOD("get_band_action_points_fatigue_rate"), &BG_Booker_Globals::get_band_action_points_fatigue_rate);
-	ClassDB::bind_method(D_METHOD("get_monster_action_points_fatigue_rate"), &BG_Booker_Globals::get_monster_action_points_fatigue_rate);
-	ClassDB::bind_method(D_METHOD("get_action_points_rest_rate"), &BG_Booker_Globals::get_action_points_rest_rate);
 	
 	ClassDB::bind_method(D_METHOD("get_exp_when_source_unit_damaged"), &BG_Booker_Globals::get_exp_when_source_unit_damaged);
 	ClassDB::bind_method(D_METHOD("get_exp_when_enemy_killed"), &BG_Booker_Globals::get_exp_when_enemy_killed);
@@ -550,11 +535,6 @@ BG_Booker_Globals::~BG_Booker_Globals()
 {
 	for (int i = 0; i < city_info.size(); ++i) {
 		BG_CityInfo *d = cast_to<BG_CityInfo>(city_info[i]);
-		if (BG_Booker_DB::bg_is_instance_valid(d))
-			memdelete(d);
-	}
-	for (int i = 0; i < act_stats.size(); ++i) {
-		BG_ActStats *d = cast_to<BG_ActStats>(act_stats[i]);
 		if (BG_Booker_DB::bg_is_instance_valid(d))
 			memdelete(d);
 	}
