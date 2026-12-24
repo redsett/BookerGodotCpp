@@ -17,6 +17,7 @@
 #include "bg_gesture_import.hpp"
 #include "bg_skinned_bounds.hpp"
 #include "bg_battle_board_3d_builder.hpp"
+#include "bg_game_map_measure.hpp"
 #include "bg_bounce_light.hpp"
 #include "bg_board_graph_gen.hpp"
 #include "bg_fog_of_war.hpp"
@@ -58,6 +59,7 @@ void gdextension_initialize(ModuleInitializationLevel p_level)
 		ClassDB::register_class<BG_SkeletonRetarget>();
 		ClassDB::register_abstract_class<BG_SkinnedBounds>();
 		ClassDB::register_abstract_class<BG_BattleBoard3DBuilder>();
+		ClassDB::register_abstract_class<BG_GameMapMeasure>();
 		ClassDB::register_abstract_class<BG_BoardGraphGen>();
 		ClassDB::register_abstract_class<BG_MeshLods>();
 		ClassDB::register_class<BG_FogOfWarCells>();
