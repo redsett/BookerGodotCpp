@@ -32,6 +32,8 @@ Data parsing: `C:\Godot\Booker\BookerGodot\Docs\Systems\data-pipeline.md`.
   `bg_battle_board_3d_rocks.cpp`: the builder's rock massifs (`build_rock_mesh`; the game's `battle-board-3d-ground.md`).
   `bg_fog_of_war.cpp`: fog of war cell states (sight lines, explored cells) and the fog map the 3D board's shader reads
   (the game's `battle-board.md`).
+  `bg_bounce_light.cpp`: the lighting presets' bounce light, a compositor effect that runs the lighting addon's compute
+  shaders (the game's `lighting-bounce.md`).
   `bg_board_graph_gen.cpp`: the board graph generator (the game's `board-generator-graph.md`); it must keep making the
   same boards as the GDScript version (the game's `test_board_gen.gd` checks).
   `register_types.cpp`: class registration (editor-only classes and plugins at the editor level).

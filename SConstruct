@@ -16,8 +16,10 @@ env.Append(CPPPATH=["src/"])
 sources = Glob("src/*.cpp")
 
 # These run their inner loops thousands of times per board (the board graph generator, the 3D board's mesh builders, the
-# fog of war), so they're built optimized even in dev builds (which otherwise turn optimization off).
-_fast_names = ["bg_board_graph_gen.cpp", "bg_battle_board_3d_builder.cpp", "bg_battle_board_3d_rocks.cpp", "bg_fog_of_war.cpp"]
+# fog of war) or every frame (the bounce light), so they're built optimized even in dev builds (which otherwise turn
+# optimization off).
+_fast_names = ["bg_board_graph_gen.cpp", "bg_battle_board_3d_builder.cpp", "bg_battle_board_3d_rocks.cpp", "bg_fog_of_war.cpp",
+    "bg_bounce_light.cpp"]
 _fast_env = env.Clone()
 _fast_env["CCFLAGS"] = [f for f in _fast_env["CCFLAGS"] if f not in ("/Od", "-O0", "-Og")]
 _fast_env.Append(CCFLAGS=["/O2"] if _fast_env.get("is_msvc", False) else ["-O2"])
