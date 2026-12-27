@@ -272,6 +272,10 @@ public:
 	Vector2i get_resistant_value_min_max() const { return resistant_value_min_max; }
 	void set_resistant_value_min_max(Vector2i v) { resistant_value_min_max = v; }
 
+	// A caste's attributes: the least and most a recruit can start with. (0, 0): always the caste's starting value.
+	Vector2i recruit_min_max;
+	Vector2i get_recruit_min_max() const { return recruit_min_max; }
+
 	TypedArray<BG_DamageContainer> damage_containers;
 	TypedArray<BG_DamageContainer> get_damage_containers() const { return damage_containers; }
 

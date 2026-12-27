@@ -156,6 +156,10 @@ void BG_Booker_DB::parse_caste_types(const Dictionary &data, HashMap<String, Typ
 			new_stat->id = StringName(dber_get(base_stat_type_values_entry, "damage_type"));
 			new_stat->bonus_percentage = float(dber_get(base_stat_type_values_entry, "base_bonus_percentage"));
 			new_stat->defensive_value = int(dber_get(base_stat_type_values_entry, "starting_value"));
+			new_stat->recruit_min_max = Vector2i(
+				int(dber_get(base_stat_type_values_entry, "recruit_min")),
+				int(dber_get(base_stat_type_values_entry, "recruit_max"))
+			);
 
 			new_unit_caste->stats.append(new_stat);
 		}

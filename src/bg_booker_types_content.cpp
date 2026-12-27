@@ -315,6 +315,7 @@ void BG_UnitStat::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_resistant_unsaved_stored_value"), &BG_UnitStat::set_resistant_unsaved_stored_value);
 	ClassDB::bind_method(D_METHOD("get_resistant_value_min_max"), &BG_UnitStat::get_resistant_value_min_max);
 	ClassDB::bind_method(D_METHOD("set_resistant_value_min_max"), &BG_UnitStat::set_resistant_value_min_max);
+	ClassDB::bind_method(D_METHOD("get_recruit_min_max"), &BG_UnitStat::get_recruit_min_max);
 
 	ClassDB::bind_method(D_METHOD("get_damage_containers"), &BG_UnitStat::get_damage_containers);
 	ClassDB::bind_method(D_METHOD("get_damage_container"), &BG_UnitStat::get_damage_container);

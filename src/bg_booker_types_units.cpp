@@ -58,6 +58,8 @@ void BG_BandMember::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_band"), &BG_BandMember::set_band);
 	ClassDB::bind_method(D_METHOD("get_battle_board_hex_type_details"), &BG_BandMember::get_battle_board_hex_type_details);
 	ClassDB::bind_method(D_METHOD("set_battle_board_hex_type_details"), &BG_BandMember::set_battle_board_hex_type_details);
+	ClassDB::bind_method(D_METHOD("get_starting_attributes"), &BG_BandMember::get_starting_attributes);
+	ClassDB::bind_method(D_METHOD("set_starting_attributes"), &BG_BandMember::set_starting_attributes);
 	ClassDB::bind_method(D_METHOD("get_attribute_upgrades"), &BG_BandMember::get_attribute_upgrades);
 	ClassDB::bind_method(D_METHOD("set_attribute_upgrades"), &BG_BandMember::set_attribute_upgrades);
 	ClassDB::bind_method(D_METHOD("get_consumable_upgrades"), &BG_BandMember::get_consumable_upgrades);
@@ -89,6 +91,7 @@ void BG_BandMember::_bind_methods()
 	ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "caste_id"), "set_caste_id", "get_caste_id");
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "equipment"), "set_equipment", "get_equipment");
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "inventory"), "set_inventory", "get_inventory");
+	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "starting_attributes"), "set_starting_attributes", "get_starting_attributes");
 	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "attribute_upgrades"), "set_attribute_upgrades", "get_attribute_upgrades");
 	ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "consumable_upgrades"), "set_consumable_upgrades", "get_consumable_upgrades");
 	ADD_PROPERTY(PropertyInfo(Variant::ARRAY, "equipped_ability_ids", PROPERTY_HINT_ARRAY_TYPE, "StringName"), "set_equipped_ability_ids", "get_equipped_ability_ids");

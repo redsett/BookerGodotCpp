@@ -275,6 +275,11 @@ public:
 	BG_BattleBoard_HexTypeDetails *get_battle_board_hex_type_details() const { return battle_board_hex_type_details; }
 	void set_battle_board_hex_type_details(BG_BattleBoard_HexTypeDetails *v) { battle_board_hex_type_details = v; }
 
+	// The attributes a recruit was rolled with, in place of its caste's. Empty: the caste's.
+	Dictionary starting_attributes; //<StringName, int>
+	Dictionary get_starting_attributes() const { return starting_attributes; }
+	void set_starting_attributes(const Dictionary &v) { starting_attributes = v; }
+
 	Dictionary attribute_upgrades; //<StringName, int>
 	Dictionary get_attribute_upgrades() const { return attribute_upgrades; }
 	void set_attribute_upgrades(const Dictionary &v) { attribute_upgrades = v; }
