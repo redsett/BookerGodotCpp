@@ -49,18 +49,12 @@ public:
 
 	TypedArray<int> get_fame_tier_values() const { return BG_Tunables::get_singleton()->get_int_list("economy.fame_per_tier"); }
 
-	TypedArray<int> get_durability_teir_values() const { return BG_Tunables::get_singleton()->get_int_list("economy.durability_per_tier"); }
-
 	// Teir Value Multipliers
 	TypedArray<float> get_equipment_value_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.equipment_value_per_rarity"); }
 
 	TypedArray<float> get_beast_part_value_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.beast_part_value_per_rarity"); }
 
 	TypedArray<float> get_extra_beast_part_value_rarity_multiplier_while_grafted() const { return BG_Tunables::get_singleton()->get_float_list("economy.grafted_beast_part_value_per_rarity"); }
-
-	TypedArray<float> get_equipment_durability_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.equipment_durability_per_rarity"); }
-
-	TypedArray<float> get_beast_part_durability_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.beast_part_durability_per_rarity"); }
 
 	TypedArray<float> get_equipment_fame_rarity_multiplier() const { return BG_Tunables::get_singleton()->get_float_list("economy.equipment_fame_per_rarity"); }
 
@@ -249,7 +243,6 @@ public:
 	// Animation rows store a role as its index in that list, so roles added in DBer work without C++ (past the end of
 	// BG_AnimationDetails::AnimationType, which only names the built-in ones).
 	Array get_global_enum_values(const String &enum_name) const;
-	float get_item_max_durability(Ref<BG_Item> item, bool full_value) const;
 	Ref<BG_Item> create_preset_item_by_id(const StringName &id) const;
 	Ref<BG_Item> create_preset_item_by_id_interal(const StringName &id, const Dictionary &data) const;
 

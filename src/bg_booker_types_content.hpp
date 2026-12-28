@@ -447,10 +447,6 @@ public:
 	bool get_is_equipped() const { return is_equipped; }
 	void set_is_equipped(bool v) { is_equipped = v; }
 
-	float current_durability = 0.0f;
-	float get_current_durability() const { return current_durability; }
-	void set_current_durability(float v) { current_durability = v; }
-
 	float current_fame = 0.0f;
 	float get_current_fame() const { return current_fame; }
 	void set_current_fame(float v) { current_fame = v; }
@@ -600,8 +596,6 @@ public:
 	int fame_value_tier = 0;
 	int get_fame_value_tier() const { return fame_value_tier; }
 
-	int durability_value_tier = 0;
-	int get_durability_value_tier() const { return durability_value_tier; }
 	
 	// New DBer Data
 	float effectiveness = 0.0;

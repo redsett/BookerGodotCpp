@@ -66,7 +66,6 @@ void BG_Booker_DB::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_icon_details_by_id", "id"), &BG_Booker_DB::get_icon_details_by_id);
 	ClassDB::bind_method(D_METHOD("get_booker_skill_tree_details"), &BG_Booker_DB::get_booker_skill_tree_details);
 	ClassDB::bind_method(D_METHOD("get_items"), &BG_Booker_DB::get_items);
-	ClassDB::bind_method(D_METHOD("get_item_max_durability", "item", "full_value"), &BG_Booker_DB::get_item_max_durability);
 	ClassDB::bind_method(D_METHOD("get_item_details_by_id"), &BG_Booker_DB::get_item_details_by_id);
 	ClassDB::bind_method(D_METHOD("get_animation_class_animations", "id"), &BG_Booker_DB::get_animation_class_animations);
 	ClassDB::bind_method(D_METHOD("get_weapon_categories"), &BG_Booker_DB::get_weapon_categories);
@@ -354,33 +353,6 @@ Array BG_Booker_DB::get_sheet_rows(const String &sheet_name) const {
 TypedArray<BG_AnimationDetails> BG_Booker_DB::get_animation_class_animations(const StringName &id) const {
 	if (!animation_classes.has(id)) return TypedArray<BG_AnimationDetails>();
 	return animation_classes[id];
-}
-
-float BG_Booker_DB::get_item_max_durability(Ref<BG_Item> item, bool full_value) const {
-	if (!item.is_valid()) return 0.0;
-	BG_ItemDetails *item_details = get_item_details_by_id(item->get_id());
-	if (item_details == nullptr) return 0.0;
-
-	float result = float( get_globals()->get_durability_teir_values()[item_details->get_durability_value_tier()] );
-	if (item_details->is_beast_part()) {
-		result *= float( get_globals()->get_beast_part_durability_rarity_multiplier()[get_rarity_index(item->get_rarity_id())] );
-	} else {
-		result *= float( get_globals()->get_equipment_durability_rarity_multiplier()[get_rarity_index(item->get_rarity_id())] );
-	}
-	
-	if (!full_value)
-		return result;
-	
-	for (int i = 0; i < item->get_grafts().size(); ++i) {
-		Ref<BG_Item> g = cast_to<BG_Item>(item->get_grafts()[i]);
-		if (!g.is_valid()) continue;
-		BG_ItemDetails *graft_item_details = get_item_details_by_id(g->get_id());
-		float graft_value = float( get_globals()->get_durability_teir_values()[graft_item_details->get_durability_value_tier()] );
-		graft_value *= float( get_globals()->get_beast_part_durability_rarity_multiplier()[get_rarity_index(g->get_rarity_id())] );
-		result += graft_value;
-	}
-	
-	return result;
 }
 
 

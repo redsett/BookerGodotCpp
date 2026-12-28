@@ -37,9 +37,6 @@ Ref<BG_Item> BG_Booker_DB::create_preset_item_by_id_interal(const StringName &id
 		const int rarity_index = int(dber_get(entry, "rarity"));
 		result->rarity_id = global_enums["rarity_types"][rarity_index];
 
-		result->current_durability = get_item_max_durability(result, true);
-
-		
 		// Grafts
 		result->grafts.clear();
 		for (int x = 0; x < 4; ++x)
@@ -55,7 +52,6 @@ Ref<BG_Item> BG_Booker_DB::create_preset_item_by_id_interal(const StringName &id
 			const int graft_rarity_index = int(dber_get(grafts_entry, "rarity"));
 			new_graft->rarity_id = global_enums["rarity_types"][graft_rarity_index];
 
-			result->current_durability += get_item_max_durability(new_graft, false);
 			result->grafts[x] = new_graft;
 		}
 		return result;

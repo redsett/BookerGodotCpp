@@ -446,8 +446,6 @@ void BG_Item::_bind_methods()
 	ClassDB::bind_method(D_METHOD("set_bid_amount"), &BG_Item::set_bid_amount);
 	ClassDB::bind_method(D_METHOD("get_is_equipped"), &BG_Item::get_is_equipped);
 	ClassDB::bind_method(D_METHOD("set_is_equipped"), &BG_Item::set_is_equipped);
-	ClassDB::bind_method(D_METHOD("get_current_durability"), &BG_Item::get_current_durability);
-	ClassDB::bind_method(D_METHOD("set_current_durability"), &BG_Item::set_current_durability);
 	ClassDB::bind_method(D_METHOD("get_current_fame"), &BG_Item::get_current_fame);
 	ClassDB::bind_method(D_METHOD("set_current_fame"), &BG_Item::set_current_fame);
 	ClassDB::bind_method(D_METHOD("get_level"), &BG_Item::get_level);
@@ -482,7 +480,6 @@ void BG_Item::_bind_methods()
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "has_bid"), "set_has_bid", "get_has_bid");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "bid_amount"), "set_bid_amount", "get_bid_amount");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_equipped"), "set_is_equipped", "get_is_equipped");
-	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "current_durability"), "set_current_durability", "get_current_durability");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "current_fame"), "set_current_fame", "get_current_fame");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "level"), "set_level", "get_level");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "weeks_left_to_finish_graft"), "set_weeks_left_to_finish_graft", "get_weeks_left_to_finish_graft");
@@ -525,7 +522,6 @@ void BG_ItemDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_drops_during_battle"), &BG_ItemDetails::get_drops_during_battle);
 	ClassDB::bind_method(D_METHOD("get_sell_value_tier"), &BG_ItemDetails::get_sell_value_tier);
 	ClassDB::bind_method(D_METHOD("get_fame_value_tier"), &BG_ItemDetails::get_fame_value_tier);
-	ClassDB::bind_method(D_METHOD("get_durability_value_tier"), &BG_ItemDetails::get_durability_value_tier);
 
 	ClassDB::bind_method(D_METHOD("get_item_effectiveness_stats"), &BG_ItemDetails::get_item_effectiveness_stats);
 	ClassDB::bind_method(D_METHOD("get_effectiveness"), &BG_ItemDetails::get_effectiveness);
