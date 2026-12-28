@@ -15,6 +15,4 @@ protected:
 
 public:
 	static Dictionary ParseJsonFile(const String &file_path);
-
-	static Dictionary GetCBDSheet(const Dictionary &data, const String &sheet_name);
 };

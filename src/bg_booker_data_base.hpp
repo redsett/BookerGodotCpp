@@ -225,9 +225,6 @@ public:
 	TypedArray<BG_BookerSkillTreeSlotDetails> booker_skill_tree_details;
 	TypedArray<BG_BookerSkillTreeSlotDetails> get_booker_skill_tree_details() const { return booker_skill_tree_details; }
 
-	TypedArray<BG_JobDetails> jobs;
-	TypedArray<BG_JobDetails> get_jobs() const { return jobs; }
-
 	TypedArray<BG_ItemDetails> items;
 	TypedArray<BG_ItemDetails> get_items() const { return items; }
 	BG_ItemDetails *get_item_details_by_id(const StringName &id) const;
@@ -315,7 +312,6 @@ public:
 private:
 	void free_all_params();
 
-	void try_parse_data(const String &file_path);
 	void try_parse_bder_data(const String &file_path);
 	// try_parse_bder_data's sheet parsers, in bg_booker_db_parse*.cpp.
 	void parse_global_curves(const Dictionary &data, HashMap<String, TypedArray<StringName>> &global_enums);
@@ -346,6 +342,4 @@ private:
 	void parse_two_der(const Dictionary &data, HashMap<String, TypedArray<StringName>> &global_enums);
 	void try_parse_skills_data(const Dictionary &p_skills_data);
 	void try_parse_localization_data(const Dictionary &p_localization_data);
-
-	BG_BaseStat *get_stat_from_unique_id(int unique_id) const;
 };

@@ -29,62 +29,9 @@ struct counter
         UtilityFunctions::print("The function '", func.get_method(), "' took ", elapsed, " seconds to execute. Average Time : ", cont.total_time / cont.total_times); \
     } while (0)
 
-inline Color convert_int_to_color(int color_int)
-{
-	const int r = (color_int >> 16) & 255;
-	const int g = (color_int >> 8) & 255;
-	const int b = color_int & 255;
-	return Color(
-		r > 0 ? r/255.0 : 0.0, 
-		g > 0 ? g/255.0 : 0.0, 
-		b > 0 ? b/255.0 : 0.0
-	);
-}
-
 inline Color convert_hex_to_color(const String &hex)
 {
 	return Color(hex);
-}
-
-struct fraction_struct
-{
-	double integral = 0.0f;
-	long numerator = 0;
-	long denominator = 0;
-};
-
-inline long gcd(long a, long b)
-{
-    if (a == 0)
-        return b;
-    else if (b == 0)
-        return a;
-
-    if (a < b)
-        return gcd(a, b % a);
-    else
-        return gcd(b, a % b);
-}
-
-inline fraction_struct get_fract(double input)
-{
-    double integral = std::floor(input);
-    double frac = input - integral;
-
-    const long precision = 1000000000; // This is the accuracy.
-
-    long gcd_ = gcd(round(frac * precision), precision);
-
-    long denominator = precision / gcd_;
-    long numerator = round(frac * precision) / gcd_;
-
-	fraction_struct frac_struct = fraction_struct();
-	frac_struct.integral = integral;
-	frac_struct.numerator = numerator;
-	frac_struct.denominator = denominator;
-	return frac_struct;
-    // std::cout << integral << " + ";
-    // std::cout << numerator << " / " << denominator << std::endl;
 }
 
 // Reading the DBer data (booker_dber_data.json, written by DBer's StaticFuncs.export_data). It's flat:

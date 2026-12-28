@@ -372,7 +372,6 @@ public:
     Vector2i get_qr() const { return Vector2i(q, r); }
     Vector3i get_full_qr() const { return Vector3i(q, r, s); }
     Vector2i get_coords() const { return Vector2i(r, q); }
-    Vector3i get_full_coords() const { return Vector3i(r, q, s); }
     
     bool empty = false;
     bool get_empty() const { return empty; }

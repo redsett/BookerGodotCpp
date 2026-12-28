@@ -23,18 +23,3 @@ using namespace godot;
 	ERR_FAIL_COND_V_EDMSG(jsonData.get_type() != Variant::Type::DICTIONARY, {}, "Data is not a dictionary in file : " + file_path);
 	return jsonData;
 }
-
-/* static */ Dictionary BG_JsonUtils::GetCBDSheet(const Dictionary &data, const String &sheet_name)
-{
-	Array sheets = data["sheets"];
-	for (int i = 0; i < sheets.size(); i++)
-	{
-		Dictionary sheet = sheets[i];
-		if (sheet["name"] == sheet_name)
-		{
-			return sheet;
-		}
-	}
-	return {};
-	//ERR_FAIL_COND_V_EDMSG(false, {}, vformat("Sheet '%s' does not exist in the cbd data : ", sheet_name));
-}

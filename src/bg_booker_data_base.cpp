@@ -65,7 +65,6 @@ void BG_Booker_DB::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_icon_details"), &BG_Booker_DB::get_icon_details);
 	ClassDB::bind_method(D_METHOD("get_icon_details_by_id", "id"), &BG_Booker_DB::get_icon_details_by_id);
 	ClassDB::bind_method(D_METHOD("get_booker_skill_tree_details"), &BG_Booker_DB::get_booker_skill_tree_details);
-	ClassDB::bind_method(D_METHOD("get_jobs"), &BG_Booker_DB::get_jobs);
 	ClassDB::bind_method(D_METHOD("get_items"), &BG_Booker_DB::get_items);
 	ClassDB::bind_method(D_METHOD("get_item_max_durability", "item", "full_value"), &BG_Booker_DB::get_item_max_durability);
 	ClassDB::bind_method(D_METHOD("get_item_details_by_id"), &BG_Booker_DB::get_item_details_by_id);
@@ -413,16 +412,6 @@ BG_BaseStat *BG_Booker_DB::get_stat_from_stat_id_name(const StringName &stat_id_
 	return nullptr;
 }
 
-BG_BaseStat *BG_Booker_DB::get_stat_from_unique_id(int unique_id) const {
-	for (int i = 0; i < base_stats.size(); ++i) {
-		BG_BaseStat *stat = cast_to<BG_BaseStat>(base_stats[i]);
-		if (stat == nullptr) continue;
-
-		if (stat->unique_id == unique_id) return stat;
-	}
-	return nullptr;
-}
-
 BG_Booker_DB *BG_Booker_DB::get_singleton()
 {
 	return singleton;
@@ -438,19 +427,8 @@ void BG_Booker_DB::refresh_data()
 	globals = memnew(BG_Booker_Globals);
 	band_info = memnew(BG_BandInfo);
 
-	// const String booker_data_file_name = "bookerData.cdb";
 	const String exe_path = OS::get_singleton()->get_executable_path().get_base_dir() + "/";
 	modding_path = exe_path + String("mod/");
-	// const String modding_data_path = modding_path + booker_data_file_name;
-
-	// try_parse_data("res://" + booker_data_file_name);
-
-	// If the mod data exists, then let it override any data that it has.
-	// if (FileAccess::file_exists(modding_data_path))
-	// {
-	// 	UtilityFunctions::print("Log - Using modding booker data.");
-	// 	try_parse_data(modding_data_path);
-	// }
 
 	//
 	// Parse Booker DBer data.
@@ -571,12 +549,6 @@ void BG_Booker_DB::free_all_params()
 			memdelete(d);
 	}
 	booker_skill_tree_details.clear();
-	for (int i = 0; i < jobs.size(); ++i) {
-		BG_JobDetails *d = cast_to<BG_JobDetails>(jobs[i]);
-		if (BG_Booker_DB::bg_is_instance_valid(d))
-			memdelete(d);
-	}
-	jobs.clear();
 	for (int i = 0; i < items.size(); ++i) {
 		BG_ItemDetails *d = cast_to<BG_ItemDetails>(items[i]);
 		if (BG_Booker_DB::bg_is_instance_valid(d))

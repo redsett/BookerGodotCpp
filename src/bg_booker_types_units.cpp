@@ -1,4 +1,4 @@
-// Data classes for units: band members, formations, bands, castes, jobs, monsters, job details.
+// Data classes for units: band members, formations, bands, castes, jobs, monsters.
 #include "bg_booker_data_base.hpp"
 #include "bg_dber_read.hpp"
 #include "bg_focus_layers.hpp"
@@ -540,63 +540,4 @@ BG_UnitCaste *BG_BandInfo::get_caste_by_id(const StringName &id, bool return_par
 		caste = find_caste(caste->get_parent_caste()); // nullptr if the parent doesn't exist, same as before.
 	}
 	return caste;
-}
-
-////
-//// BG_EventResourceDetails
-////
-void BG_EventResourceDetails::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_maelstrite_amount_of_drops_during_range"), &BG_EventResourceDetails::get_maelstrite_amount_of_drops_during_range);
-	ClassDB::bind_method(D_METHOD("get_maelstrite_total_amount_by_end_of_weeks"), &BG_EventResourceDetails::get_maelstrite_total_amount_by_end_of_weeks);
-}
-
-////
-//// BG_JobMonsterDetails
-////
-void BG_JobMonsterDetails::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_monster_id"), &BG_JobMonsterDetails::get_monster_id);
-	ClassDB::bind_method(D_METHOD("get_monster_count_range"), &BG_JobMonsterDetails::get_monster_count_range);
-	ClassDB::bind_method(D_METHOD("get_drops"), &BG_JobMonsterDetails::get_drops);
-	ClassDB::bind_method(D_METHOD("get_always_drop_at_least_one"), &BG_JobMonsterDetails::get_always_drop_at_least_one);
-}
-
-BG_JobMonsterDetails::~BG_JobMonsterDetails()
-{
-	for (int i = 0; i < drops.size(); ++i) {
-		BG_RewardItem *d = cast_to<BG_RewardItem>(drops[i]);
-		if (BG_Booker_DB::bg_is_instance_valid(d))
-			memdelete(d);
-	}
-}
-
-////
-//// BG_JobDetails
-////
-void BG_JobDetails::_bind_methods()
-{
-	ClassDB::bind_method(D_METHOD("get_id"), &BG_JobDetails::get_id);
-	ClassDB::bind_method(D_METHOD("get_battle_board_event_type"), &BG_JobDetails::get_battle_board_event_type);
-	ClassDB::bind_method(D_METHOD("get_weeks_before_expire"), &BG_JobDetails::get_weeks_before_expire);
-	ClassDB::bind_method(D_METHOD("get_monster_details"), &BG_JobDetails::get_monster_details);
-	ClassDB::bind_method(D_METHOD("get_event_resource_details"), &BG_JobDetails::get_event_resource_details);
-	ClassDB::bind_method(D_METHOD("get_can_spawn_in_day_time"), &BG_JobDetails::get_can_spawn_in_day_time);
-	ClassDB::bind_method(D_METHOD("get_is_unique"), &BG_JobDetails::get_is_unique);
-	ClassDB::bind_method(D_METHOD("get_is_boss"), &BG_JobDetails::get_is_boss);
-
-	BIND_ENUM_CONSTANT(JOB);
-	BIND_ENUM_CONSTANT(RESOURCE);
-	BIND_ENUM_CONSTANT(EVENT);
-}
-
-BG_JobDetails::~BG_JobDetails()
-{
-	for (int i = 0; i < monster_details.size(); ++i) {
-		BG_JobMonsterDetails *d = cast_to<BG_JobMonsterDetails>(monster_details[i]);
-		if (BG_Booker_DB::bg_is_instance_valid(d))
-			memdelete(d);
-	}
-	if (BG_Booker_DB::bg_is_instance_valid(event_resource_details))
-		memdelete(event_resource_details);
 }

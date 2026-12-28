@@ -482,10 +482,6 @@ inline static int hex_distance(const Vector3i &a, const Vector3i &b, BG_HexGrid:
     return hex_length(hex_subtract(offset_to_cube(a, offset_type), offset_to_cube(b, offset_type) ));
 }
 
-static int heuristic(const Ref<BG_Hex> &a, const Ref<BG_Hex> &b) {
-    return (Math::abs(a->q - b->q) + Math::abs(a->r - b->r) + Math::abs(a->s - b->s)) / 2;
-}
-
 void BG_HexGrid::clear_grid()
 {
     grid.clear();
