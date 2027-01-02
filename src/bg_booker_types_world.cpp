@@ -273,6 +273,7 @@ void BG_GameMapNodeDetails::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_story_event_pre"), &BG_GameMapNodeDetails::get_story_event_pre);
 	ClassDB::bind_method(D_METHOD("get_story_event_post"), &BG_GameMapNodeDetails::get_story_event_post);
 	ClassDB::bind_method(D_METHOD("get_enable_nodes_on_complete"), &BG_GameMapNodeDetails::get_enable_nodes_on_complete);
+	ClassDB::bind_method(D_METHOD("get_return_to_office_after_battle"), &BG_GameMapNodeDetails::get_return_to_office_after_battle);
 }
 
 BG_GameMapNodeDetails::~BG_GameMapNodeDetails()

@@ -404,6 +404,9 @@ public:
 
 	Dictionary enable_nodes_on_complete; // StringName (Game Map Node ID) : bool (enabled or not)
 	Dictionary get_enable_nodes_on_complete() const { return enable_nodes_on_complete; }
+
+	bool return_to_office_after_battle = false;
+	bool get_return_to_office_after_battle() const { return return_to_office_after_battle; }
 };
 
 
