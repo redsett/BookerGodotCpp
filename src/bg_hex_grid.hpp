@@ -544,9 +544,17 @@ public:
 
     // The cheapest path by move points (get_move_cost). travel_distance (in cells) only caps how many cells in a row
     // the path may walk through without being able to stop on them. Callers cut it to their budget.
-    TypedArray<BG_Hex> find_path(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, bool include_start, int travel_distance) const;
+    // When allow_partial is false, returns an empty array if the goal (or an actionable neighbor of an occupied goal)
+    // cannot be reached, instead of falling back to the closest reachable cell.
+    TypedArray<BG_Hex> find_path(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, bool include_start, int travel_distance, bool allow_partial = true) const;
+    // Steps along the cheapest path to goal (or to an actionable neighbor of an occupied goal):
+    // 0 if already on goal or adjacent within action height, > 0 for steps to walk, or -1 if unreachable.
+    int get_path_distance(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, int travel_distance = 99) const;
     // The cells a unit can stop on within move_points of start (start included when it can stop there).
     TypedArray<BG_Hex> find_reachable_cells_in_distance(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, int move_points) const;
+
+private:
+    TypedArray<BG_Hex> _find_path_internal(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, bool include_start, int travel_distance, bool allow_partial, const GameDataMap &game_data_map, bool *out_found_goal = nullptr, int *out_move_cost = nullptr) const;
 };
 
 VARIANT_ENUM_CAST(BG_HexGrid::OffsetType);

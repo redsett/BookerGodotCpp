@@ -182,6 +182,8 @@ public:
 	BG_BattleBoard_HexTypeDetails *get_battle_board_hex_type_by_id(const StringName &bb_id, const StringName &id) const;
 	StringName get_battle_board_music_id(const StringName &bb_id) const;
 	StringName get_battle_board_ambient_id(const StringName &bb_id) const;
+	StringName get_battle_board_combat_music_id(const StringName &bb_id) const;
+	StringName get_battle_board_combat_ambient_id(const StringName &bb_id) const;
 
 	TypedArray<BG_GameMapNodeDetails> game_map_node_details;
 	TypedArray<BG_GameMapNodeDetails> get_game_map_node_details() const { return game_map_node_details; }

@@ -229,6 +229,8 @@ void BG_Booker_DB::parse_battle_boards(const Dictionary &data, HashMap<String, T
 			
 			new_class->music_id = StringName(dber_get(audio_entry, "music_id"));
 			new_class->ambient_id = StringName(dber_get(audio_entry, "ambient_id"));
+			new_class->combat_music_id = StringName(dber_get(audio_entry, "combat_music_id"));
+			new_class->combat_ambient_id = StringName(dber_get(audio_entry, "combat_ambient_id"));
 			break;
 		}
 

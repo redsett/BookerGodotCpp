@@ -365,6 +365,12 @@ public:
 	StringName ambient_id;
 	StringName get_ambient_id() const { return ambient_id; }
 
+	StringName combat_music_id;
+	StringName get_combat_music_id() const { return combat_music_id; }
+
+	StringName combat_ambient_id;
+	StringName get_combat_ambient_id() const { return combat_ambient_id; }
+
 	TypedArray<BG_BattleBoard_HexTypeDetails> get_hex_types_by_type(int type, bool is_game_type = true) const;
 	BG_BattleBoard_HexTypeDetails *get_hex_type_by_id(const StringName &id) const;
 };

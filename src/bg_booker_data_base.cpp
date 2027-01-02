@@ -50,6 +50,8 @@ void BG_Booker_DB::_bind_methods()
 	ClassDB::bind_method(D_METHOD("get_battle_board_hex_type_by_id", "bb_id", "id"), &BG_Booker_DB::get_battle_board_hex_type_by_id);
 	ClassDB::bind_method(D_METHOD("get_battle_board_music_id", "bb_id"), &BG_Booker_DB::get_battle_board_music_id);
 	ClassDB::bind_method(D_METHOD("get_battle_board_ambient_id", "bb_id"), &BG_Booker_DB::get_battle_board_ambient_id);
+	ClassDB::bind_method(D_METHOD("get_battle_board_combat_music_id", "bb_id"), &BG_Booker_DB::get_battle_board_combat_music_id);
+	ClassDB::bind_method(D_METHOD("get_battle_board_combat_ambient_id", "bb_id"), &BG_Booker_DB::get_battle_board_combat_ambient_id);
 	ClassDB::bind_method(D_METHOD("get_game_map_node_details"), &BG_Booker_DB::get_game_map_node_details);
 	ClassDB::bind_method(D_METHOD("get_game_map_node_details_by_id", "id"), &BG_Booker_DB::get_game_map_node_details_by_id);
 	ClassDB::bind_method(D_METHOD("get_game_map_details"), &BG_Booker_DB::get_game_map_details);
@@ -237,6 +239,30 @@ StringName BG_Booker_DB::get_battle_board_ambient_id(const StringName &bb_id) co
 		result = bb->get_ambient_id();
 		if (result.is_empty() && !bb->get_parent_data_id().is_empty()) {
 			result = get_battle_board_ambient_id(bb->get_parent_data_id());
+		}
+	}
+	return result;
+}
+StringName BG_Booker_DB::get_battle_board_combat_music_id(const StringName &bb_id) const
+{
+	StringName result;
+	const BG_BattleBoardDetails *bb = get_battle_board_by_id(bb_id);
+	if (bb != nullptr) {
+		result = bb->get_combat_music_id();
+		if (result.is_empty() && !bb->get_parent_data_id().is_empty()) {
+			result = get_battle_board_combat_music_id(bb->get_parent_data_id());
+		}
+	}
+	return result;
+}
+StringName BG_Booker_DB::get_battle_board_combat_ambient_id(const StringName &bb_id) const
+{
+	StringName result;
+	const BG_BattleBoardDetails *bb = get_battle_board_by_id(bb_id);
+	if (bb != nullptr) {
+		result = bb->get_combat_ambient_id();
+		if (result.is_empty() && !bb->get_parent_data_id().is_empty()) {
+			result = get_battle_board_combat_ambient_id(bb->get_parent_data_id());
 		}
 	}
 	return result;

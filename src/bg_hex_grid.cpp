@@ -2,6 +2,7 @@
 
 #include <utility>
 
+#include <algorithm>
 #include <climits>
 #include <queue>
 #include <vector>
@@ -407,7 +408,8 @@ void BG_HexGrid::_bind_methods()
 	ClassDB::bind_method(D_METHOD("update_locations", "x_offset_percent", "y_offset_percent"), &BG_HexGrid::update_locations);
 	ClassDB::bind_method(D_METHOD("get_nearest_attackable", "from_job_hex", "attackable_types", "dyn_types_filter", "bands"), &BG_HexGrid::get_nearest_attackable);
 	ClassDB::bind_method(D_METHOD("get_nearest_empty_cell", "instigator", "target", "cells_to_check"), &BG_HexGrid::get_nearest_empty_cell);
-	ClassDB::bind_method(D_METHOD("find_path", "instigator", "start", "goal", "include_start", "travel_distance"), &BG_HexGrid::find_path);
+	ClassDB::bind_method(D_METHOD("find_path", "instigator", "start", "goal", "include_start", "travel_distance", "allow_partial"), &BG_HexGrid::find_path, DEFVAL(true));
+	ClassDB::bind_method(D_METHOD("get_path_distance", "instigator", "start", "goal", "travel_distance"), &BG_HexGrid::get_path_distance, DEFVAL(99));
 	ClassDB::bind_method(D_METHOD("set_terrain_move_costs", "costs"), &BG_HexGrid::set_terrain_move_costs);
 	ClassDB::bind_method(D_METHOD("get_move_cost", "qr"), &BG_HexGrid::get_move_cost);
 	ClassDB::bind_method(D_METHOD("set_cell_elevations", "heights", "ramps"), &BG_HexGrid::set_cell_elevations);
@@ -1030,8 +1032,12 @@ Ref<BG_HexGameSaveData> BG_HexGrid::get_nearest_attackable(const Ref<BG_Hex> &fr
         attackable_types_converted.append( static_cast<BG_HexGameSaveData::HexGameAssetTypes>(attackable_types[i].operator int()) );
     }
 
-    Ref<BG_HexGameSaveData> result;
-    int nearest_distance = 999999;
+    struct Candidate {
+        Ref<BG_HexGameSaveData> data;
+        Ref<BG_Hex> hex;
+        int straight_dist;
+    };
+    std::vector<Candidate> candidates;
 
     for (uint32_t i = 0; i < game_data.size(); ++i) {
         const Ref<BG_HexGameSaveData> data = game_data[i];
@@ -1068,20 +1074,46 @@ Ref<BG_HexGameSaveData> BG_HexGrid::get_nearest_attackable(const Ref<BG_Hex> &fr
                 continue;
             }
         }
-        // else if (data->get_asset_type() == BG_HexGameSaveData::HexGameAssetTypes::JOB) {
-        //     for (uint32_t y = 0; y < jobs.size(); ++y) {
-        //         const Ref<BG_Job> job = jobs[y];
-        //         if (band.is_null()) continue;
-        //         if (band->get_unique_id() != data->get_unique_id_reference()) continue;
-        //     }
-        // }
 
         const Ref<BG_Hex> data_hex = get_hex_by_qr(data->get_qr());
-        if (data_hex.is_null()) continue; // Game data for a cell that isn't on the grid.
+        if (data_hex.is_null() || data_hex == from_job_hex) continue; // Game data for a cell that isn't on the grid (or our own cell).
         const int d = hex_distance(from_job_hex->get_full_qr(), data_hex->get_full_qr(), offset_type);
-        if (d < nearest_distance) {
-            nearest_distance = d;
-            result = data;
+        candidates.push_back({ data, data_hex, d });
+    }
+
+    if (candidates.empty()) return nullptr;
+
+    std::stable_sort(candidates.begin(), candidates.end(), [](const Candidate &a, const Candidate &b) {
+        return a.straight_dist < b.straight_dist;
+    });
+
+    const GameDataMap game_data_map = _build_game_data_map();
+    Ref<BG_HexGameSaveData> result;
+    int best_path_len = INT_MAX;
+    int best_move_cost = INT_MAX;
+    int best_straight_dist = INT_MAX;
+
+    for (const Candidate &candidate : candidates) {
+        // Any path stopping on or adjacent to the candidate takes at least (straight_dist - 1) steps.
+        if (best_path_len != INT_MAX && candidate.straight_dist - 1 > best_path_len) {
+            break;
+        }
+
+        bool found_goal = false;
+        int move_cost = 0;
+        const TypedArray<BG_Hex> path = _find_path_internal(
+            from_job_hex, from_job_hex, candidate.hex, false, 99, /* allow_partial */ false, game_data_map, &found_goal, &move_cost
+        );
+        if (!found_goal) continue;
+
+        const int path_len = path.size();
+        if (path_len < best_path_len ||
+            (path_len == best_path_len && move_cost < best_move_cost) ||
+            (path_len == best_path_len && move_cost == best_move_cost && candidate.straight_dist < best_straight_dist)) {
+            best_path_len = path_len;
+            best_move_cost = move_cost;
+            best_straight_dist = candidate.straight_dist;
+            result = candidate.data;
         }
     }
 
@@ -1168,25 +1200,40 @@ struct FindPathOpenItemCompare {
 };
 }
 
-TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, bool include_start, int travel_distance) const
+TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, bool include_start, int travel_distance, bool allow_partial) const
 {
-    if (start.is_null()) return {};
-    if (goal.is_null()) return {};
+    if (start.is_null() || goal.is_null()) return {};
     const GameDataMap game_data_map = _build_game_data_map(); // One lookup table for the whole search.
+    return _find_path_internal(instigator, start, goal, include_start, travel_distance, allow_partial, game_data_map);
+}
+
+int BG_HexGrid::get_path_distance(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, int travel_distance) const
+{
+    if (start.is_null() || goal.is_null()) return -1;
+    const GameDataMap game_data_map = _build_game_data_map();
+    bool found_goal = false;
+    int move_cost = 0;
+    const TypedArray<BG_Hex> path = _find_path_internal(instigator, start, goal, false, travel_distance, /* allow_partial */ false, game_data_map, &found_goal, &move_cost);
+    return found_goal ? path.size() : -1;
+}
+
+TypedArray<BG_Hex> BG_HexGrid::_find_path_internal(const Ref<BG_Hex> &instigator, const Ref<BG_Hex> &start, const Ref<BG_Hex> &goal, bool include_start, int travel_distance, bool allow_partial, const GameDataMap &game_data_map, bool *out_found_goal, int *out_move_cost) const
+{
+    if (out_found_goal != nullptr) *out_found_goal = false;
+    if (out_move_cost != nullptr) *out_move_cost = 0;
+    if (start.is_null() || goal.is_null()) return {};
     if (start == goal) {
+        if (out_found_goal != nullptr) *out_found_goal = true;
         if (include_start) return {start};
         return {};
     }
 
-    // If the goal is not a empty cell, then find a neighoring one that is empty.
-    const int goal_hex_cost = _get_hex_cost(/* from_hex */ instigator, /* qr */ goal->get_qr(), /* do_pass_through_check */ false, &game_data_map);
-    if (goal_hex_cost == 0) {
-        Ref<BG_Hex> better_goal_cell = get_nearest_empty_cell_neighoring_target(instigator, goal);
-        if (better_goal_cell.is_valid()) {
-            return find_path(instigator, start, better_goal_cell, include_start, travel_distance);
-        }
-    }
+    // Whether the unit can stop on a cell (friendlies block stopping, while the instigator's own cell is allowed).
+    auto can_land_on = [&](const Ref<BG_Hex> &h) -> bool {
+        return _get_hex_cost(/* from_hex */ instigator, /* qr */ h->get_qr(), /* do_pass_through_check */ false, &game_data_map) != 0;
+    };
 
+    const bool goal_is_landable = can_land_on(goal);
     const int max_pass_through_run = travel_distance - 1;
     const Vector3i goal_full_qr = goal->get_full_qr();
     const Vector2i start_qr = start->get_qr();
@@ -1199,11 +1246,6 @@ TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Re
         hex_directions[HexDirections::BOTTOM_LEFT],
         hex_directions[HexDirections::LEFT],
         hex_directions[HexDirections::TOP_LEFT],
-    };
-
-    // A cell any unit could actually stop on (friendlies block stopping, same check the end-of-path trim uses).
-    auto can_land_on = [&](const Ref<BG_Hex> &h) -> bool {
-        return _get_hex_cost(/* from_hex */ nullptr, /* qr */ h->get_qr(), /* do_pass_through_check */ false, &game_data_map) != 0;
     };
 
     HashMap<Vector2i, FindPathNode> nodes;
@@ -1221,6 +1263,7 @@ TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Re
 
     bool found_goal = false;
     Vector2i end_qr = start_qr;
+    int end_g = 0;
 
     // Fallback if the goal can't be reached: the closest cell to the goal we can stop on (ties -> fewer move points).
     // Starts as the start cell, so if we can't get any closer we just stay put.
@@ -1242,13 +1285,15 @@ TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Re
         const int current_pass_through_run = current_node->pass_through_run;
         const bool current_has_landing = current_node->has_landing;
 
-        if (current_hex == goal) { // Early exit.
+        if (goal_is_landable && current_hex == goal) { // Early exit.
             found_goal = true;
             end_qr = item.qr;
+            end_g = current_g;
             break;
         }
 
-        if (item.qr != start_qr && item.h <= closest_h && can_land_on(current_hex)) {
+        const bool current_can_land = current_hex == start || can_land_on(current_hex);
+        if (item.qr != start_qr && item.h <= closest_h && current_can_land) {
             if (item.h < closest_h || current_g < closest_g) {
                 closest_qr = item.qr;
                 closest_h = item.h;
@@ -1264,20 +1309,20 @@ TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Re
             if (!next_hex.is_valid()) continue;
             const Vector2i next_qr = next_hex->get_qr();
 
+            // When the goal isn't landable (an enemy, crate, wall, etc.), stop at the cheapest reachable landable cell
+            // beside it within action height, instead of redirecting to a single neighbor by straight-line distance.
+            if (!goal_is_landable && next_hex == goal && current_can_land && can_act_between(item.qr, next_qr)) {
+                found_goal = true;
+                end_qr = item.qr;
+                end_g = current_g;
+                break;
+            }
+
             const FindPathNode *existing = nodes.getptr(next_qr);
             if (existing != nullptr && existing->closed) continue;
 
             const int hex_cost = _get_hex_cost(/* from_hex */ instigator, /* qr */ next_qr, /* do_pass_through_check */ allow_pass_through, &game_data_map);
-            if (hex_cost == 0) { // Can't move into cell?
-                // Is the cell the goal? If so, make the current cell the end of the path when within action height.
-                // But ensure the whole path isn't just walk throughs without any landings.
-                if (next_hex == goal && (current_hex == start || current_has_landing) && can_act_between(item.qr, next_qr)) {
-                    found_goal = true;
-                    end_qr = item.qr;
-                    break;
-                }
-                continue;
-            }
+            if (hex_cost == 0) continue;
 
             const int step_cost = get_step_move_cost(item.qr, next_qr);
             if (step_cost < 0) continue; // Impassable height difference.
@@ -1286,15 +1331,14 @@ TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Re
             if (existing != nullptr && new_g >= existing->g) continue; // Already have an equal or cheaper route here.
 
             // Pass through only = we can walk through it, but not stop on it. Only possible if pass through was allowed.
-            const bool is_pass_through_only = allow_pass_through &&
-                _get_hex_cost(/* from_hex */ instigator, /* qr */ next_qr, /* do_pass_through_check */ false, &game_data_map) == 0;
+            const bool is_pass_through_only = allow_pass_through && !can_land_on(next_hex);
 
             FindPathNode next_node;
             next_node.hex = next_hex;
             next_node.parent_qr = item.qr;
             next_node.g = new_g;
             next_node.pass_through_run = is_pass_through_only ? current_pass_through_run + 1 : 0;
-            next_node.has_landing = current_has_landing || can_land_on(next_hex);
+            next_node.has_landing = current_has_landing || !is_pass_through_only;
             nodes.insert(next_qr, next_node);
 
             const int h = hex_distance(next_hex->get_full_qr(), goal_full_qr, offset_type) * min_move_points;
@@ -1302,9 +1346,13 @@ TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Re
         }
     }
 
+    if (out_found_goal != nullptr) *out_found_goal = found_goal;
     if (!found_goal) {
+        if (!allow_partial) return {};
         end_qr = closest_qr; // No path to the goal, get as close as we can.
+        end_g = closest_g;
     }
+    if (out_move_cost != nullptr) *out_move_cost = end_g;
 
     TypedArray<BG_Hex> result;
     Vector2i qr = end_qr;
@@ -1320,8 +1368,7 @@ TypedArray<BG_Hex> BG_HexGrid::find_path(const Ref<BG_Hex> &instigator, const Re
 
     // Since we allow building paths through friendlies, let's ensure that the path doesn't end on a friendly.
     if (!result.is_empty()) {
-        while (_get_hex_cost(/* from_hex */ nullptr, /* qr */ Ref<BG_Hex>(result[0])->get_qr(), /* do_pass_through_check */ false, &game_data_map) == 0 && 
-                Ref<BG_Hex>(result[0]) != instigator) {
+        while (!can_land_on(Ref<BG_Hex>(result[0]))) {
             result.remove_at(0);
             if (result.is_empty()) break;
         }
