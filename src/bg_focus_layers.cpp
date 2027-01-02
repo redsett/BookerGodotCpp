@@ -442,6 +442,14 @@ void BG_Focus_Layers::find_control_in_direction(const Vector2 &direction)
     if (!BG_Focus_Layer_Properties::bg_is_instance_valid(last_selected_control))
         return;
 
+    // Nothing shows as focused when the layer's only control was enabled after the layer got focus, so the first press focuses it.
+    if (_is_using_gamepad && !last_selected_control->has_focus())
+    {
+        _focus_active_control();
+        if (last_selected_control->has_focus())
+            return;
+    }
+
     Control *new_selected_control = _find_in_direction(prop, last_selected_control, direction.normalized(), nullptr);
     if (BG_Focus_Layer_Properties::bg_is_instance_valid(new_selected_control) && new_selected_control != last_selected_control)
     {
